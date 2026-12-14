@@ -63,7 +63,7 @@ O proxy renova a sessão, manda o navegador não cachear a resposta autenticada 
 
 ## Visual
 
-Papel premium: papel quente, superfícies sólidas, bordas finas e sombras curtas. Fraunces nos títulos e nos números grandes, Figtree na interface (400, 500 e 600). O modo escuro segue o sistema, via `next-themes`, e troca o papel por um carvão quente.
+Papel premium: papel quente, superfícies sólidas, bordas finas e sombras curtas. Fraunces nos títulos e nos números grandes, Figtree na interface (400, 500 e 600). O tema é sempre claro: `next-themes` fica com `forcedTheme="light"`, mesmo com o sistema no escuro. Os tokens de `.dark` (carvão quente) continuam em `globals.css`, sem uso, para quando houver uma escolha de tema.
 
 Não há vidro nem `backdrop-filter`. A direção de vidro (B) foi testada e trocada pela A: num diário de saúde, contraste estável e leitura vêm antes do efeito, e superfícies sólidas não pesam em aparelho fraco. Os tokens ficam em `globals.css`:
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -39,10 +39,13 @@ function Sidebar({ pathname }: { pathname: string }) {
 
 function MoreMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const [openedAt, setOpenedAt] = useState(pathname);
 
-  useEffect(() => {
+  // Fecha o menu quando a rota muda (inclusive pelo botão voltar), sem efeito.
+  if (openedAt !== pathname) {
+    setOpenedAt(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
