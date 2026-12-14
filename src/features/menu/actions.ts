@@ -73,7 +73,7 @@ export async function logMenuMeal(formData: FormData) {
     menu_meal_id: meal.id,
     nutrition_estimate: false,
   });
-  if (error?.code === "42703") {
+  if (missingColumn(error)) {
     await supabase.from("food_records").insert({
       meal_type: parsed.data.meal_type,
       description: meal.name,

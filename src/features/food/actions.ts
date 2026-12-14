@@ -73,7 +73,7 @@ export async function saveFood(_state: FormState, formData: FormData): Promise<F
 
   if (parsed.data.id) {
     const { data, error } = await supabase.from("food_records").update(row).eq("id", parsed.data.id).select("id");
-    if (error?.code === "42703" && photoPath) {
+    if ((error?.code === "PGRST204" || error?.code === "42703") && photoPath) {
       const withoutPhoto = {
         meal_type: row.meal_type,
         description: row.description,
@@ -93,7 +93,7 @@ export async function saveFood(_state: FormState, formData: FormData): Promise<F
     }
   } else {
     const { error } = await supabase.from("food_records").insert(row);
-    if (error?.code === "42703" && photoPath) {
+    if ((error?.code === "PGRST204" || error?.code === "42703") && photoPath) {
       const withoutPhoto = {
         meal_type: row.meal_type,
         description: row.description,
