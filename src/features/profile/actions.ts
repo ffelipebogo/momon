@@ -12,6 +12,11 @@ import {
   type FormState,
 } from "@/lib/validations/forms";
 
+/** PostgREST schema miss (PGRST204) or Postgres undefined_column (42703). */
+function missingColumn(error: { code?: string } | null) {
+  return error?.code === "PGRST204" || error?.code === "42703";
+}
+
 export async function saveOnboarding(
   _state: FormState,
   formData: FormData,
@@ -71,7 +76,7 @@ export async function saveOnboarding(
     .update(withPace)
     .eq("id", userId)
     .select("id");
-  if (error?.code === "42703") {
+  if (missingColumn(error)) {
     includePace = false;
     ({ data: updated, error } = await supabase.from("profiles").update(profile).eq("id", userId).select("id"));
   }
@@ -118,7 +123,7 @@ export async function updateProfile(_state: FormState, formData: FormData): Prom
     .update({ ...profile, goal_pace: values.goal_pace })
     .eq("id", userId);
 
-  if (error?.code === "42703") {
+  if (missingColumn(error)) {
     const { error: retry } = await supabase.from("profiles").update(profile).eq("id", userId);
     if (retry) return { ...initialFormState, error: "Não foi possível salvar o perfil." };
     return {

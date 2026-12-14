@@ -11,7 +11,12 @@ import { measurementSchema, progressPhotoSchema } from "@/lib/validations/progre
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function missingTable(error: { code?: string } | null) {
-  return error?.code === "42703" || error?.code === "42P01" || error?.code === "PGRST205";
+  return (
+    error?.code === "PGRST204" ||
+    error?.code === "42703" ||
+    error?.code === "42P01" ||
+    error?.code === "PGRST205"
+  );
 }
 
 export async function saveMeasurement(_state: FormState, formData: FormData): Promise<FormState> {

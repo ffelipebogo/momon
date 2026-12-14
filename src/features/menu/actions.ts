@@ -9,7 +9,12 @@ import { logMenuMealSchema, menuMealSchema, nutritionGoalSchema } from "@/lib/va
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function missingColumn(error: { code?: string } | null) {
-  return error?.code === "42703" || error?.code === "42P01" || error?.code === "PGRST205";
+  return (
+    error?.code === "PGRST204" ||
+    error?.code === "42703" ||
+    error?.code === "42P01" ||
+    error?.code === "PGRST205"
+  );
 }
 
 export async function saveNutritionGoals(_state: FormState, formData: FormData): Promise<FormState> {
