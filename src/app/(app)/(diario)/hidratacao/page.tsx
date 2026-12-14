@@ -138,7 +138,7 @@ async function HidratacaoContent({
                 ))}
               </div>
             </section>
-            <section className="panel grid min-w-0 gap-4">
+            <section className="panel stack-fields min-w-0">
               <h2 className="section-title">{editing ? "Editar volume" : "Outro volume"}</h2>
               {editing ? (
                 <Button asChild variant="outline">

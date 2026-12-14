@@ -10,9 +10,9 @@ export function Workspace({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-12 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:items-start xl:gap-10">
-      <div className="grid min-w-0 gap-6">{compose}</div>
-      <div className="grid min-w-0 gap-12">{children}</div>
+    <div className="grid gap-10 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:items-start xl:gap-12">
+      <div className="grid min-w-0 gap-7">{compose}</div>
+      <div className="grid min-w-0 gap-10 xl:gap-12">{children}</div>
     </div>
   );
 }

@@ -27,7 +27,7 @@ export function MedicationNameField({
   const submitted = choice === "outro" ? custom : choice;
 
   return (
-    <div className="grid gap-4">
+    <div className="stack-fields">
       <div className="grid gap-2">
         <Label htmlFor={`${name}-choice`}>Medicamento</Label>
         <select
@@ -115,7 +115,7 @@ export function DoseTextField({
   const [value, setValue] = useState(defaultValue);
 
   return (
-    <div className="grid gap-4">
+    <div className="stack-fields">
       <DoseShortcuts id={id} value={value} onPick={setValue} />
       <TextField
         label="Dose anotada"
@@ -141,7 +141,7 @@ export function FrequencyField({
   const [custom, setCustom] = useState(listed ? "" : defaultValue);
 
   return (
-    <div className="grid gap-4">
+    <div className="stack-fields">
       <div className="grid gap-2">
         <Label htmlFor="frequency-choice">Frequência</Label>
         <select

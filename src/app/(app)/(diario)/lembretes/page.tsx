@@ -80,7 +80,7 @@ async function LembretesContent({
       </Alert>
       <Workspace
         compose={
-          <section className="panel grid min-w-0 gap-4">
+          <section className="panel stack-fields min-w-0">
             <h2 className="section-title">{editing ? "Editar lembrete" : "Novo lembrete"}</h2>
             {editing ? (
               <Button asChild variant="outline">
@@ -98,7 +98,7 @@ async function LembretesContent({
           ) : (
             <ul className="record-list">
               {(reminders ?? []).map((row) => (
-                <li key={row.id} className="py-5">
+                <li key={row.id}>
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-medium">{row.title}</p>
                     <Badge variant={row.enabled ? "default" : "outline"}>{row.enabled ? "Ativo" : "Pausado"}</Badge>

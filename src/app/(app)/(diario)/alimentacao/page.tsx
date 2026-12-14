@@ -167,7 +167,7 @@ async function AlimentacaoContent({
       />
       <Workspace
         compose={
-          <section className="panel grid min-w-0 gap-4">
+          <section className="panel stack-fields min-w-0">
             <h2 className="section-title">{editing ? "Editar refeição" : "Nova refeição"}</h2>
             {editing ? (
               <Button asChild variant="outline">
@@ -217,7 +217,7 @@ async function AlimentacaoContent({
                   asNumber(row.fats_g) !== null ? `${decimalInput(row.fats_g)} g de gordura` : null,
                 ].filter(Boolean);
                 return (
-                  <li key={row.id} className="py-5">
+                  <li key={row.id}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="eyebrow">{labelOf(mealTypes, row.meal_type)}</p>
                       <p className="text-sm text-muted-foreground">{formatDateTimeLabel(row.recorded_at, timeZone)}</p>

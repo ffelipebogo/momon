@@ -34,7 +34,7 @@ export function ApplicationForm({ defaults }: { defaults: ApplicationFormDefault
   }
 
   return (
-    <form action={action} className="mt-4 grid gap-4 border-t border-border pt-4">
+    <form action={action} className="mt-5 stack-fields border-t border-border pt-5">
       <input type="hidden" name="id" value={values.id} />
       <input type="hidden" name="medication_id" value={values.medication_id} />
       <input type="hidden" name="lista" value={values.lista} />

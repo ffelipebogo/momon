@@ -63,15 +63,15 @@ function MoreMenu({ pathname }: { pathname: string }) {
         </button>
       </SheetTrigger>
       <SheetContent side="left" className="w-[min(100%,20rem)] gap-0 p-0">
-        <SheetHeader className="border-b border-border px-4 py-5">
+        <SheetHeader className="border-b border-border px-5 py-6">
           <SheetTitle>
             <Wordmark />
           </SheetTitle>
           <SheetDescription>Todas as páginas do diário.</SheetDescription>
         </SheetHeader>
-        <div className="overflow-y-auto px-3 py-5">
+        <div className="overflow-y-auto px-4 py-6">
           <AppNav pathname={pathname} onNavigate={() => setOpen(false)} />
-          <p className="mt-8 rounded-xl border border-border px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-10 rounded-xl border border-border px-3.5 py-3.5 text-xs leading-relaxed text-muted-foreground">
             Registro, não prescrição. O Momon guarda só o que você anota.
           </p>
         </div>
@@ -144,7 +144,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main
           id="conteudo"
           tabIndex={-1}
-          className="mx-auto w-full max-w-3xl flex-1 px-5 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none md:px-10 md:pt-10 md:pb-14 xl:max-w-6xl xl:px-12"
+          className="mx-auto w-full max-w-3xl flex-1 px-5 pt-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] outline-none md:px-10 md:pt-12 md:pb-16 xl:max-w-6xl xl:px-14"
         >
           {children}
         </main>

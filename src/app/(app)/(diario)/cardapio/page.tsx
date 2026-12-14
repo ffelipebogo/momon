@@ -51,11 +51,11 @@ async function CardapioContent() {
       <Workspace
         compose={
           <>
-            <section className="panel grid min-w-0 gap-4">
+            <section className="panel stack-fields min-w-0">
               <h2 className="section-title">Metas do dia</h2>
               <NutritionGoalForm calorieGoal={calorieGoal == null ? "" : String(calorieGoal)} proteinGoal={decimalInput(proteinGoal)} />
             </section>
-            <section className="panel grid min-w-0 gap-4">
+            <section className="panel stack-fields min-w-0">
               <h2 className="section-title">Nova refeição</h2>
               <MenuMealForm />
             </section>
@@ -93,7 +93,7 @@ async function CardapioContent() {
           ) : (
             <ul className="record-list">
               {meals.map((meal) => (
-                <li key={meal.id} className="py-5">
+                <li key={meal.id}>
                   <p className="font-medium">{meal.name}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{decimalInput(meal.calories)} kcal · {decimalInput(meal.proteinG)} g de proteína</p>
                   <EatMealForm mealId={meal.id} />

@@ -26,7 +26,7 @@ export function ReminderForm({ defaults }: { defaults: ReminderFormDefaults }) {
   const editing = defaults.id !== "";
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="id" value={values.id} />
       <TextField
         label="Lembrete"

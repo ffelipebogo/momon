@@ -34,7 +34,7 @@ export function MedicationForm({ defaults }: { defaults: MedicationFormDefaults 
   }
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="id" value={values.id} />
       <MedicationNameField name="name" defaultValue={defaults.name} required error={state.fieldErrors.name} />
       <TextField

@@ -13,7 +13,7 @@ export function NutritionGoalForm({ calorieGoal, proteinGoal }: { calorieGoal: s
   const [protein, setProtein] = useState(proteinGoal);
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField label="Meta de calorias no dia" name="calorie_goal" inputMode="numeric" value={calories} onChange={(event) => setCalories(event.target.value)} error={state.fieldErrors.calorie_goal} />
       <TextField label="Meta de proteína no dia (g)" name="protein_goal_g" inputMode="decimal" value={protein} onChange={(event) => setProtein(event.target.value)} error={state.fieldErrors.protein_goal_g} />
       <p className="text-sm text-muted-foreground">São as metas que você define. O cardápio não calcula uma meta por você.</p>
@@ -31,7 +31,7 @@ export function MenuMealForm() {
   const [protein, setProtein] = useState("");
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField label="Nome" name="name" value={name} onChange={(event) => setName(event.target.value)} maxLength={120} required error={state.fieldErrors.name} />
       <TextField label="Calorias" name="calories" inputMode="decimal" value={calories} onChange={(event) => setCalories(event.target.value)} required error={state.fieldErrors.calories} />
       <TextField label="Proteína (g)" name="protein_g" inputMode="decimal" value={protein} onChange={(event) => setProtein(event.target.value)} required error={state.fieldErrors.protein_g} />

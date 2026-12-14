@@ -10,7 +10,7 @@ export function ForgotForm() {
   const [state, action, pending] = useActionState(requestPasswordReset, initialFormState);
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField
         label="E-mail"
         name="email"

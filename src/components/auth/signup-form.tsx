@@ -10,7 +10,7 @@ export function SignupForm() {
   const [state, action, pending] = useActionState(signup, initialFormState);
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField
         label="Nome"
         name="full_name"

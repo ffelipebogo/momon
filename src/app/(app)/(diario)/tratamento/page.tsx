@@ -154,7 +154,7 @@ async function TratamentoContent({
       </Alert>
       <Workspace
         compose={
-          <section className="panel grid min-w-0 gap-4">
+          <section className="panel stack-fields min-w-0">
             <h2 className="section-title">
               {editing ? "Editar medicamento" : "Novo medicamento"}
             </h2>

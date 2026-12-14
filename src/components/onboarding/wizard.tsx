@@ -46,14 +46,14 @@ export function OnboardingWizard({ defaultName }: { defaultName: string }) {
         Tudo aqui é opcional. Dá para completar o perfil depois.
       </p>
       <form action={action} className="mt-8">
-        <fieldset hidden={step !== 0} className="grid gap-4 border-0 p-0">
+        <fieldset hidden={step !== 0} className="stack-fields border-0 p-0">
           <TextField label="Nome" name="full_name" defaultValue={defaultName} autoComplete="name" error={state.fieldErrors.full_name} />
         </fieldset>
-        <fieldset hidden={step !== 1} className="grid gap-4 border-0 p-0">
+        <fieldset hidden={step !== 1} className="stack-fields border-0 p-0">
           <TextField label="Data de nascimento" name="birth_date" type="date" error={state.fieldErrors.birth_date} />
           <TextField label="Altura (cm)" name="height_cm" inputMode="decimal" error={state.fieldErrors.height_cm} />
         </fieldset>
-        <fieldset hidden={step !== 2} className="grid gap-4 border-0 p-0">
+        <fieldset hidden={step !== 2} className="stack-fields border-0 p-0">
           <TextField label="Peso inicial (kg)" name="initial_weight_kg" inputMode="decimal" error={state.fieldErrors.initial_weight_kg} />
           <TextField label="Peso atual (kg)" name="current_weight_kg" inputMode="decimal" error={state.fieldErrors.current_weight_kg} />
           <TextField label="Meta de peso (kg)" name="goal_weight_kg" inputMode="decimal" error={state.fieldErrors.goal_weight_kg} />
@@ -82,7 +82,7 @@ export function OnboardingWizard({ defaultName }: { defaultName: string }) {
             ) : null}
           </div>
         </fieldset>
-        <fieldset hidden={step !== 3} className="grid gap-4 border-0 p-0">
+        <fieldset hidden={step !== 3} className="stack-fields border-0 p-0">
           <div className="grid gap-2">
             <label htmlFor="activity_level" className="text-sm font-medium">
               Nível de atividade
@@ -107,7 +107,7 @@ export function OnboardingWizard({ defaultName }: { defaultName: string }) {
             ) : null}
           </div>
         </fieldset>
-        <fieldset hidden={step !== 4} className="grid gap-4 border-0 p-0">
+        <fieldset hidden={step !== 4} className="stack-fields border-0 p-0">
           <p className="text-sm leading-relaxed text-muted-foreground">
             O Momon só guarda o que você anota. Não indica medicamento, dose ou tratamento.
           </p>

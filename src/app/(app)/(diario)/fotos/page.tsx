@@ -40,8 +40,8 @@ async function FotosContent() {
         ]}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] xl:items-start">
-        <section className="panel grid min-w-0 gap-4">
+      <div className="grid gap-8 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] xl:items-start xl:gap-10">
+        <section className="panel stack-fields min-w-0">
           <h2 className="section-title">Nova foto</h2>
           {missing ? (
             <p role="alert" className="text-sm text-destructive">
@@ -62,7 +62,7 @@ async function FotosContent() {
           ) : (
             <ul className="record-list">
               {progressPhotos.map((photo) => (
-                <li key={photo.id} className="py-5">
+                <li key={photo.id}>
                   <p className="text-sm text-muted-foreground">
                     {formatDateTimeLabel(photo.recorded_at, timeZone)}
                   </p>

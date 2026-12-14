@@ -14,7 +14,7 @@ export function TextField({
   const messageId = error ? `${name}-error` : undefined;
 
   return (
-    <div className="grid gap-2">
+    <div className="grid gap-2.5">
       <Label htmlFor={name}>{label}</Label>
       <Input
         id={name}

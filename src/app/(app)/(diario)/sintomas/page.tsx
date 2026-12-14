@@ -97,7 +97,7 @@ async function SintomasContent({
       <Workspace
         compose={
           <>
-            <section className="panel grid min-w-0 gap-4">
+            <section className="panel stack-fields min-w-0">
               <h2 className="section-title">{editing ? "Editar anotação" : "Nova anotação"}</h2>
               {editing ? (
                 <Button asChild variant="outline">
@@ -106,7 +106,7 @@ async function SintomasContent({
               ) : null}
               <SymptomRecordForm key={defaults.id || "nova"} symptoms={options} defaults={defaults} />
             </section>
-            <section className="panel grid min-w-0 gap-4">
+            <section className="panel stack-fields min-w-0">
               <h2 className="section-title">Sintoma personalizado</h2>
               <SymptomNameForm />
               {ownSymptoms.length > 0 ? (
@@ -151,7 +151,7 @@ async function SintomasContent({
           ) : (
             <ul className="record-list">
               {(records ?? []).map((row) => (
-                <li key={row.id} className="py-5">
+                <li key={row.id}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="font-medium">{relatedName(row.symptoms as SymptomRelation)}</p>
                     <p className="text-sm text-muted-foreground">{formatDateTimeLabel(row.recorded_at, timeZone)}</p>

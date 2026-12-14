@@ -58,12 +58,12 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="panel grid gap-4">
+    <section className="panel grid gap-5">
       <div>
         <h2 className="section-title">{title}</h2>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
       </div>
-      <div className="grid gap-4">{children}</div>
+      <div className="stack-fields">{children}</div>
     </section>
   );
 }
@@ -72,7 +72,7 @@ export function ProfileForm({ defaults }: { defaults: ProfileDefaults }) {
   const [state, action, pending] = useActionState(updateProfile, initialFormState);
 
   return (
-    <form action={action} className="grid gap-6">
+    <form action={action} className="grid gap-7">
       <Section title="Sobre você" description="Como o diário te chama e a data de nascimento.">
         <TextField
           label="Nome"
@@ -102,7 +102,7 @@ export function ProfileForm({ defaults }: { defaults: ProfileDefaults }) {
           defaultValue={defaults.height_cm}
           error={state.fieldErrors.height_cm}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           <TextField
             label="Peso inicial (kg)"
             name="initial_weight_kg"
@@ -182,7 +182,7 @@ export function PasswordForm() {
   const [state, action, pending] = useActionState(changePassword, initialFormState);
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField
         label="Nova senha"
         name="password"

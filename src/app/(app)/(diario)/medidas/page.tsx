@@ -43,8 +43,8 @@ async function MedidasContent() {
         ]}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] xl:items-start">
-        <section className="panel grid min-w-0 gap-4">
+      <div className="grid gap-8 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] xl:items-start xl:gap-10">
+        <section className="panel stack-fields min-w-0">
           <h2 className="section-title">Nova medida</h2>
           {missing ? (
             <p role="alert" className="text-sm text-destructive">
@@ -65,7 +65,7 @@ async function MedidasContent() {
           ) : (
             <ul className="record-list">
               {rows.map((item) => (
-                <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-5 text-sm">
+                <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <span>
                     <span className="font-medium text-foreground">
                       {item.name}: {decimalInput(item.value_cm)} cm

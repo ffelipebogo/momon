@@ -19,7 +19,7 @@ export function HydrationForm({ defaults }: { defaults: HydrationFormDefaults })
   const editing = defaults.id !== "";
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="id" value={values.id} />
       <input type="hidden" name="lista" value={values.lista} />
       <TextField

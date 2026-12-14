@@ -10,7 +10,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
   const [state, action, pending] = useActionState(login, initialFormState);
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="next" value={nextPath} />
       <TextField
         label="E-mail"

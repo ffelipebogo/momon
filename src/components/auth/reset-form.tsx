@@ -10,7 +10,7 @@ export function ResetForm() {
   const [state, action, pending] = useActionState(resetPassword, initialFormState);
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField
         label="Nova senha"
         name="password"

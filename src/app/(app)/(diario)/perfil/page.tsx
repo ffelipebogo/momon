@@ -72,13 +72,13 @@ async function PerfilContent() {
         ]}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:items-start">
+      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:items-start xl:gap-10">
         <div className="min-w-0">
           <ProfileForm defaults={defaults} />
         </div>
 
-        <div className="grid min-w-0 gap-6">
-          <section className="panel grid gap-4">
+        <div className="grid min-w-0 gap-7">
+          <section className="panel stack-fields">
             <div>
               <h2 className="section-title">Senha</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -88,7 +88,7 @@ async function PerfilContent() {
             <PasswordForm />
           </section>
 
-          <section className="panel grid gap-3">
+          <section className="panel stack-fields">
             <h2 className="section-title">Conta</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               Sai desta sessão neste aparelho. Os registros continuam guardados.

@@ -12,7 +12,7 @@ export function MeasurementForm() {
   const [recordedAt, setRecordedAt] = useState(formatDateTimeLocal(new Date().toISOString(), ACCOUNT_TIMEZONE));
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField label="Medida" name="name" list="nomes-de-medida" maxLength={40} required error={state.fieldErrors.name} />
       <datalist id="nomes-de-medida">
         <option value="Cintura" />
@@ -42,7 +42,7 @@ export function ProgressPhotoForm() {
   const [recordedAt, setRecordedAt] = useState(formatDateTimeLocal(new Date().toISOString(), ACCOUNT_TIMEZONE));
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <div className="grid gap-2">
         <label htmlFor="progress-photo" className="text-sm font-medium">Foto</label>
         <input id="progress-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required className="text-sm" />

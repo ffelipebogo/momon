@@ -23,7 +23,7 @@ export function WeightForm({ defaults }: { defaults: WeightFormDefaults }) {
   const editing = defaults.id !== "";
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="id" value={defaults.id} />
       <TextField
         label="Peso (kg)"

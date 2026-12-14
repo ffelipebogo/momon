@@ -15,7 +15,7 @@ export function SymptomNameForm() {
   const [name, setName] = useState("");
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <TextField
         label="Sintoma seu"
         name="name"
@@ -54,7 +54,7 @@ export function SymptomRecordForm({
   const editing = defaults.id !== "";
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="id" value={values.id} />
       <SelectField
         label="Sintoma"

@@ -163,7 +163,7 @@ async function PesoContent({
       />
       <Workspace
         compose={
-          <section className="panel grid min-w-0 gap-4">
+          <section className="panel stack-fields min-w-0">
             <h2 className="section-title">{editing ? "Editar registro" : "Novo registro"}</h2>
             {editing ? (
               <Button asChild variant="outline">
@@ -226,7 +226,7 @@ async function PesoContent({
             />
           </div>
           {rows.length > 0 ? (
-            <div className="panel mb-4 py-4 md:py-5">
+            <div className="panel mb-5">
               <WeightChart points={chartPoints} />
             </div>
           ) : null}
@@ -248,7 +248,7 @@ async function PesoContent({
                   row.hip_cm != null ? `Quadril ${decimalInput(row.hip_cm)} cm` : null,
                 ].filter(Boolean);
                 return (
-                  <li key={row.id} className="py-5">
+                  <li key={row.id}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="font-heading text-xl leading-none">{kilograms(row.weight_kg)}</p>
                       <time dateTime={row.recorded_at} className="text-sm text-muted-foreground">

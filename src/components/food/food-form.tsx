@@ -37,7 +37,7 @@ export function FoodForm({ defaults }: { defaults: FoodFormDefaults }) {
   }
 
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="id" value={values.id} />
       <input type="hidden" name="lista" value={values.lista} />
       <input type="hidden" name="dia" value={values.dia} />

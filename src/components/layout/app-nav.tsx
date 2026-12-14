@@ -46,11 +46,11 @@ export function AppNav({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-6", className)}>
+    <div className={cn("flex flex-col gap-7", className)}>
       {navGroups.map((group) => (
         <div key={group.id}>
           {group.label ? (
-            <p className="eyebrow mx-3 mb-2" id={`nav-${group.id}`}>
+            <p className="eyebrow mx-3 mb-2.5" id={`nav-${group.id}`}>
               {group.label}
             </p>
           ) : null}

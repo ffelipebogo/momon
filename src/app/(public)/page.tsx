@@ -86,7 +86,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <ul className="mt-24 grid gap-4 md:grid-cols-3">
+        <ul className="mt-24 grid gap-5 md:grid-cols-3 md:gap-6">
           {points.map((point) => {
             const Icon = point.icon;
             return (

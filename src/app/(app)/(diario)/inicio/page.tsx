@@ -189,7 +189,7 @@ async function InicioContent() {
           Hoje
         </h2>
         <div className="surface grid divide-y divide-border rounded-2xl lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-          <article className="flex flex-col p-5 md:p-6">
+          <article className="flex flex-col p-6 md:p-7">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-sm text-muted-foreground">Próxima aplicação</h3>
               <Link href="/tratamento" className="text-link text-sm">
@@ -214,7 +214,7 @@ async function InicioContent() {
             </div>
           </article>
 
-          <article className="flex flex-col p-5 md:p-6">
+          <article className="flex flex-col p-6 md:p-7">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-sm text-muted-foreground">Água hoje</h3>
               <Link href="/hidratacao" className="text-link text-sm">
@@ -249,7 +249,7 @@ async function InicioContent() {
             </div>
           </article>
 
-          <article className="flex flex-col p-5 md:p-6">
+          <article className="flex flex-col p-6 md:p-7">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-sm text-muted-foreground">Último peso</h3>
               <Link href="/peso" className="text-link text-sm">
@@ -279,12 +279,12 @@ async function InicioContent() {
         </div>
       </section>
 
-      <div className="enter mt-10 grid gap-10 [animation-delay:120ms] lg:grid-cols-2 lg:gap-6">
+      <div className="enter mt-12 grid gap-12 [animation-delay:120ms] lg:mt-14 lg:grid-cols-2 lg:gap-8">
         <section aria-labelledby="anotar">
           <h2 id="anotar" className="section-title">
             Anotar agora
           </h2>
-          <div className="mt-3 grid grid-cols-2 gap-2.5">
+          <div className="mt-4 grid grid-cols-2 gap-3">
             {quickLinks.map((item) => (
               <Link key={item.title} href={item.href} className={quickTile}>
                 {item.title}
@@ -298,7 +298,7 @@ async function InicioContent() {
           <h2 id="acompanhar" className="section-title">
             Acompanhar
           </h2>
-          <ul className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
+          <ul className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
             {followRows.map((item) => (
               <li key={item.href} className="border-b border-border last:border-b-0">
                 <Link
