@@ -87,7 +87,7 @@ Espaçamento e breakpoints usam a escala do Tailwind. Raio base de 10px. O botã
 
 ## O que ficou de fora de propósito
 
-A conta entra por e-mail e senha. Se a confirmação de e-mail estiver ligada, o cadastro mostra que o link foi enviado e não finge que a pessoa já entrou. Neste projeto de desenvolvimento a confirmação está desligada, então o cadastro já devolve a sessão. O link de redefinição passa por `/auth/callback`. A URL `http://localhost:3000/auth/callback` precisa estar autorizada no painel se o link for recusado.
+A conta entra por e-mail e senha. Se a confirmação de e-mail estiver ligada, o cadastro mostra que o link foi enviado e não finge que a pessoa já entrou. Neste projeto de desenvolvimento a confirmação está desligada, então o cadastro já devolve a sessão. O link de redefinição passa por `/auth/callback`. Em produção, `requestOrigin()` usa `NEXT_PUBLIC_APP_URL` (ex.: `https://momon-theta.vercel.app`). No painel do Supabase (Authentication → URL Configuration): Site URL = essa URL pública; Redirect URLs devem incluir `https://momon-theta.vercel.app/**` e `http://localhost:3000/**`. Se o Site URL ficar em localhost e o redirectTo for recusado, o e-mail sai com localhost.
 
 Microinteração fica no CSS. Não entrou biblioteca de movimento: GSAP, Motion, Lottie e Three.js não têm o que fazer aqui que uma transição de CSS não faça. A entrada das páginas (`enter`), o indicador da barra e o hover dos controles são CSS e respeitam `prefers-reduced-motion`. Aviso fixo do diário é uma nota, não um alerta que interrompe o leitor de tela. Quem pede menos movimento não vê o deslocamento do botão nem o ícone girando.
 
