@@ -214,7 +214,7 @@ async function PesoContent({
         </section>
 
         <section className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 className="section-title">Histórico</h2>
             <SegmentedNav
               label="Período"

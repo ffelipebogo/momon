@@ -34,10 +34,10 @@ export function ApplicationForm({ defaults }: { defaults: ApplicationFormDefault
   }
 
   return (
-    <form action={action} className="mt-5 stack-fields border-t border-border pt-5">
+    <form action={action} className="stack-fields">
       <input type="hidden" name="id" value={values.id} />
       <input type="hidden" name="medication_id" value={values.medication_id} />
-      <input type="hidden" name="lista" value={values.lista} />
+      {values.lista ? <input type="hidden" name="lista" value={values.lista} /> : null}
       <DoseShortcuts
         id={`atalhos-aplicacao-${values.id || values.medication_id}`}
         value={doseShortcutValue(values.dosage, values.dosage_unit)}

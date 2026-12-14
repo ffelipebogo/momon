@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
-import { SegmentedNav } from "@/components/layout/segmented-nav";
 import { Workspace } from "@/components/layout/workspace";
 import { PageHeader } from "@/components/page-header";
 import {
@@ -24,19 +23,14 @@ export const metadata: Metadata = {
   title: "Tratamento",
 };
 
-const lists = [
-  { id: "todos", label: "Todos" },
-  { id: "em-uso", label: "Em uso" },
-] as const;
-
 function treatmentHref(query: {
-  lista?: string;
+  novo?: boolean;
   editar?: string;
   aplicar?: string;
   aplicacao?: string;
 }) {
   const params = new URLSearchParams();
-  if (query.lista === "em-uso") params.set("lista", "em-uso");
+  if (query.novo) params.set("novo", "1");
   if (query.editar) params.set("editar", query.editar);
   if (query.aplicar) params.set("aplicar", query.aplicar);
   if (query.aplicacao) params.set("aplicacao", query.aplicacao);
@@ -66,33 +60,56 @@ const emptyDefaults: MedicationFormDefaults = {
   active: true,
 };
 
+type MedicationRow = {
+  id: string;
+  name: string;
+  presentation: string | null;
+  dosage_description: string | null;
+  frequency: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  notes: string | null;
+  active: boolean;
+  created_at: string;
+};
+
+type ApplicationRow = {
+  id: string;
+  medication_id: string;
+  dosage: string | null;
+  dosage_unit: string | null;
+  application_site: string | null;
+  applied_at: string;
+  notes: string | null;
+};
+
 async function TratamentoContent({
   searchParams,
 }: {
-  searchParams: Promise<{ lista?: string; editar?: string; aplicar?: string; aplicacao?: string }>;
+  searchParams: Promise<{
+    novo?: string;
+    editar?: string;
+    aplicar?: string;
+    aplicacao?: string;
+  }>;
 }) {
   const params = await searchParams;
-  const list = lists.find((item) => item.id === params.lista) ?? lists[0];
+  const wantsNew = params.novo === "1";
   const editId = params.editar && uuidPattern.test(params.editar) ? params.editar : null;
   const applyId = params.aplicar && uuidPattern.test(params.aplicar) ? params.aplicar : null;
   const applicationId =
     params.aplicacao && uuidPattern.test(params.aplicacao) ? params.aplicacao : null;
   const { supabase } = await requireUser();
 
-  let history = supabase
-    .from("medications")
-    .select(
-      "id, name, presentation, dosage_description, frequency, start_date, end_date, notes, active, created_at",
-    )
-    .order("created_at", { ascending: false });
-  if (list.id === "em-uso") history = history.eq("active", true);
-
-  const [{ data: records }, countResult, { data: editing }, { data: applications }, { data: editingApplication }] =
+  const [{ data: records }, { data: editing }, { data: applications }, { data: editingApplication }] =
     await Promise.all([
-      history,
-      list.id === "em-uso"
-        ? supabase.from("medications").select("id", { count: "exact", head: true })
-        : Promise.resolve({ count: null as number | null }),
+      supabase
+        .from("medications")
+        .select(
+          "id, name, presentation, dosage_description, frequency, start_date, end_date, notes, active, created_at",
+        )
+        .order("active", { ascending: false })
+        .order("created_at", { ascending: false }),
       editId
         ? supabase
             .from("medications")
@@ -116,16 +133,19 @@ async function TratamentoContent({
         : Promise.resolve({ data: null }),
     ]);
 
-  const rows = records ?? [];
-  const count = list.id === "em-uso" ? countResult.count : rows.length;
+  const rows = (records ?? []) as MedicationRow[];
+  const activeRows = rows.filter((row) => row.active);
+  const endedRows = rows.filter((row) => !row.active);
   const timeZone = ACCOUNT_TIMEZONE;
-  const applicationsByMedication = new Map<string, NonNullable<typeof applications>>();
-  for (const application of applications ?? []) {
+
+  const applicationsByMedication = new Map<string, ApplicationRow[]>();
+  for (const application of (applications ?? []) as ApplicationRow[]) {
     const current = applicationsByMedication.get(application.medication_id) ?? [];
     current.push(application);
     applicationsByMedication.set(application.medication_id, current);
   }
-  const defaults: MedicationFormDefaults = editing
+
+  const medicationDefaults: MedicationFormDefaults = editing
     ? {
         id: editing.id,
         name: editing.name,
@@ -139,152 +159,264 @@ async function TratamentoContent({
       }
     : emptyDefaults;
 
+  const selectedForDose =
+    activeRows.find((row) => row.id === applyId) ??
+    activeRows.find((row) => row.id === editingApplication?.medication_id) ??
+    activeRows[0] ??
+    null;
+
+  const showMedicationForm = Boolean(editId || wantsNew || rows.length === 0);
+  const showDoseForm = !showMedicationForm && selectedForDose != null;
+
   return (
     <>
       <PageHeader
         eyebrow="Diário"
         title="Tratamento"
-        description="Medicamentos e aplicações que você decidir anotar."
+        description="Anote a dose quando aplicar. O medicamento só precisa ser cadastrado uma vez."
+        actions={
+          activeRows.length > 0 && !showMedicationForm ? (
+            <Button asChild variant="outline">
+              <Link href={treatmentHref({ novo: true })}>Novo medicamento</Link>
+            </Button>
+          ) : null
+        }
       />
-      <Alert className="mb-8">
+      <Alert className="mb-10">
         <AlertTitle>Registro, não prescrição</AlertTitle>
         <AlertDescription>
           O Momon guarda o que você anota. Não indica medicamento, dose ou tratamento. A contagem usa só a frequência e a última aplicação anotadas.
         </AlertDescription>
       </Alert>
+
       <Workspace
         compose={
-          <section className="panel stack-fields min-w-0">
-            <h2 className="section-title">
-              {editing ? "Editar medicamento" : "Novo medicamento"}
-            </h2>
-            {editing ? (
-              <Button asChild variant="outline">
-                <Link href={treatmentHref({ lista: list.id })}>Cancelar</Link>
-              </Button>
-            ) : null}
-            <MedicationForm key={defaults.id || "novo"} defaults={defaults} />
-          </section>
+          showMedicationForm ? (
+            <section className="panel stack-fields min-w-0">
+              <div>
+                <h2 className="section-title">
+                  {editId ? "Editar medicamento" : rows.length === 0 ? "Primeiro medicamento" : "Novo medicamento"}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {rows.length === 0
+                    ? "Cadastre o que você usa. Depois, o dia a dia é só anotar a aplicação."
+                    : "Nome, frequência e o que mais você quiser lembrar neste cadastro."}
+                </p>
+              </div>
+              {editId || wantsNew ? (
+                <Button asChild variant="outline">
+                  <Link href="/tratamento">Cancelar</Link>
+                </Button>
+              ) : null}
+              <MedicationForm key={medicationDefaults.id || (wantsNew ? "novo" : "primeiro")} defaults={medicationDefaults} />
+            </section>
+          ) : showDoseForm && selectedForDose ? (
+            <section className="panel stack-fields min-w-0">
+              <div>
+                <h2 className="section-title">
+                  {editingApplication ? "Editar aplicação" : "Anotar dose"}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {editingApplication
+                    ? "Ajuste o que estava errado nesta aplicação."
+                    : "Registra a aplicação de agora. Não precisa cadastrar o medicamento de novo."}
+                </p>
+              </div>
+
+              {activeRows.length > 1 && !editingApplication ? (
+                <div className="grid gap-2.5">
+                  <p className="text-sm font-medium">Medicamento</p>
+                  <div className="flex flex-wrap gap-2">
+                    {activeRows.map((row) => {
+                      const selected = row.id === selectedForDose.id;
+                      return (
+                        <Button key={row.id} asChild variant={selected ? "default" : "outline"} size="sm">
+                          <Link href={treatmentHref({ aplicar: row.id })} aria-current={selected ? "page" : undefined}>
+                            {row.name}
+                          </Link>
+                        </Button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  {editingApplication ? (
+                    <>
+                      Medicamento:{" "}
+                      <span className="font-medium text-foreground">
+                        {rows.find((row) => row.id === editingApplication.medication_id)?.name ?? "—"}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Medicamento: <span className="font-medium text-foreground">{selectedForDose.name}</span>
+                    </>
+                  )}
+                </p>
+              )}
+
+              {editingApplication ? (
+                <Button asChild variant="outline">
+                  <Link href={treatmentHref({ aplicar: editingApplication.medication_id })}>Cancelar</Link>
+                </Button>
+              ) : null}
+
+              <ApplicationForm
+                key={editingApplication?.id ?? `dose-${selectedForDose.id}`}
+                defaults={
+                  editingApplication
+                    ? applicationDefaults(editingApplication, timeZone)
+                    : {
+                        id: "",
+                        medication_id: selectedForDose.id,
+                        dosage: "",
+                        dosage_unit: "",
+                        application_site: "",
+                        applied_at: formatDateTimeLocal(new Date().toISOString(), timeZone),
+                        notes: "",
+                        lista: "",
+                      }
+                }
+              />
+            </section>
+          ) : (
+            <section className="panel min-w-0">
+              <EmptyState
+                title="Nenhum medicamento em uso"
+                description="Cadastre um medicamento para começar a anotar as doses."
+              />
+              <div className="mt-5">
+                <Button asChild>
+                  <Link href={treatmentHref({ novo: true })}>Cadastrar medicamento</Link>
+                </Button>
+              </div>
+            </section>
+          )
         }
       >
-      <section className="min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="min-w-0">
           <h2 className="section-title">Medicamentos</h2>
-          <SegmentedNav
-            label="Lista"
-            items={lists.map((item) => ({
-              href: treatmentHref({ lista: item.id, editar: editing?.id }),
-              label: item.label,
-              selected: item.id === list.id,
-            }))}
-          />
-        </div>
-        {rows.length === 0 ? (
-          <div className="mt-6">
-            <EmptyState
-              title={count ? "Nenhum medicamento em uso" : "Nenhum medicamento cadastrado"}
-              description={
-                count
-                  ? "Os encerrados continuam em Todos."
-                  : "O histórico aparece depois do primeiro cadastro."
-              }
-            />
-          </div>
-        ) : (
-          <ul className="mt-6 record-list">
-            {rows.map((row) => {
-              const start = formatDate(row.start_date);
-              const end = formatDate(row.end_date);
-              const applicationBeingEdited =
-                editingApplication?.medication_id === row.id ? editingApplication : null;
-              const details = [row.presentation, row.dosage_description, row.frequency].filter(Boolean);
-              return (
-                <li key={row.id} className="py-6">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-heading text-2xl leading-tight tracking-tight">{row.name}</p>
-                    <Badge variant={row.active ? "default" : "outline"}>
-                      {row.active ? "Em uso" : "Encerrado"}
-                    </Badge>
-                  </div>
-                  {details.length > 0 ? (
-                    <p className="mt-1 text-sm text-muted-foreground">{details.join(" · ")}</p>
-                  ) : null}
-                  {start || end ? (
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {start ? `Início ${start}` : "Sem início"}
-                      {end ? ` · Término ${end}` : ""}
-                    </p>
-                  ) : null}
-                  {row.notes ? <p className="mt-2 text-sm leading-relaxed">{row.notes}</p> : null}
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Button asChild variant="outline">
-                      <Link href={treatmentHref({ lista: list.id, editar: row.id })}>Editar</Link>
-                    </Button>
-                    <DeleteMedication id={row.id} />
-                    <Button asChild variant="outline">
-                      <Link href={treatmentHref({ lista: list.id, aplicar: row.id })}>
-                        Registrar aplicação
-                      </Link>
-                    </Button>
-                  </div>
-                  {applyId === row.id ? (
-                    <>
-                      <Button asChild variant="ghost" className="mt-4">
-                        <Link href={treatmentHref({ lista: list.id })}>Cancelar</Link>
-                      </Button>
-                      <ApplicationForm
-                        key={`nova-${row.id}`}
-                        defaults={{
-                          id: "",
-                          medication_id: row.id,
-                          dosage: "",
-                          dosage_unit: "",
-                          application_site: "",
-                          applied_at: formatDateTimeLocal(new Date().toISOString(), timeZone),
-                          notes: "",
-                          lista: list.id,
-                        }}
-                      />
-                    </>
-                  ) : null}
-                  {applicationBeingEdited ? (
-                    <>
-                      <Button asChild variant="ghost" className="mt-4">
-                        <Link href={treatmentHref({ lista: list.id })}>Cancelar</Link>
-                      </Button>
-                      <ApplicationForm
-                        key={applicationBeingEdited.id}
-                        defaults={applicationDefaults(applicationBeingEdited, timeZone, list.id)}
-                      />
-                    </>
-                  ) : null}
-                  {(() => {
-                    const latestApplication = (applicationsByMedication.get(row.id) ?? [])[0];
-                    if (!latestApplication) return null;
-                    return (
-                      <>
-                        <p className="mt-4 text-sm">
-                          Última aplicação: {formatDateTimeLabel(latestApplication.applied_at, timeZone)}. {doseText(latestApplication)}.
-                        </p>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {countdownSentence(latestApplication.applied_at, row.frequency ?? "", timeZone, new Date())}
-                        </p>
-                      </>
-                    );
-                  })()}
-                  <ApplicationList
-                    applications={applicationsByMedication.get(row.id) ?? []}
-                    timeZone={timeZone}
-                    lista={list.id}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+          {rows.length === 0 ? (
+            <div className="mt-5">
+              <EmptyState
+                title="Nenhum medicamento cadastrado"
+                description="O cadastro fica à esquerda. Depois disso, a tela abre direto na anotação da dose."
+              />
+            </div>
+          ) : (
+            <div className="mt-5 grid gap-8">
+              {activeRows.length > 0 ? (
+                <MedicationGroup
+                  title={endedRows.length > 0 ? "Em uso" : undefined}
+                  rows={activeRows}
+                  applicationsByMedication={applicationsByMedication}
+                  timeZone={timeZone}
+                  selectedForDoseId={selectedForDose?.id ?? null}
+                  editingApplicationId={editingApplication?.id ?? null}
+                />
+              ) : null}
+              {endedRows.length > 0 ? (
+                <MedicationGroup
+                  title="Encerrados"
+                  rows={endedRows}
+                  applicationsByMedication={applicationsByMedication}
+                  timeZone={timeZone}
+                  selectedForDoseId={null}
+                  editingApplicationId={editingApplication?.id ?? null}
+                  quiet
+                />
+              ) : null}
+            </div>
+          )}
+        </section>
       </Workspace>
     </>
+  );
+}
+
+function MedicationGroup({
+  title,
+  rows,
+  applicationsByMedication,
+  timeZone,
+  selectedForDoseId,
+  editingApplicationId,
+  quiet = false,
+}: {
+  title?: string;
+  rows: MedicationRow[];
+  applicationsByMedication: Map<string, ApplicationRow[]>;
+  timeZone: string;
+  selectedForDoseId: string | null;
+  editingApplicationId: string | null;
+  quiet?: boolean;
+}) {
+  return (
+    <div>
+      {title ? (
+        <h3 className={quiet ? "eyebrow mb-3" : "mb-3 text-sm font-medium text-muted-foreground"}>{title}</h3>
+      ) : null}
+      <ul className="record-list">
+        {rows.map((row) => {
+          const start = formatDate(row.start_date);
+          const end = formatDate(row.end_date);
+          const details = [row.presentation, row.dosage_description, row.frequency].filter(Boolean);
+          const apps = applicationsByMedication.get(row.id) ?? [];
+          const latestApplication = apps[0];
+          return (
+            <li key={row.id}>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-heading text-2xl leading-tight tracking-tight">{row.name}</p>
+                <Badge variant={row.active ? "default" : "outline"}>
+                  {row.active ? "Em uso" : "Encerrado"}
+                </Badge>
+              </div>
+              {details.length > 0 ? (
+                <p className="mt-1.5 text-sm text-muted-foreground">{details.join(" · ")}</p>
+              ) : null}
+              {start || end ? (
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {start ? `Início ${start}` : "Sem início"}
+                  {end ? ` · Término ${end}` : ""}
+                </p>
+              ) : null}
+              {row.notes ? <p className="mt-2 text-sm leading-relaxed">{row.notes}</p> : null}
+
+              {latestApplication ? (
+                <div className="mt-4 rounded-xl border border-border bg-muted/40 px-4 py-3.5">
+                  <p className="text-sm">
+                    Última aplicação: {formatDateTimeLabel(latestApplication.applied_at, timeZone)}.{" "}
+                    {doseText(latestApplication)}.
+                  </p>
+                  {row.active ? (
+                    <p className="mt-1.5 text-sm text-muted-foreground">
+                      {countdownSentence(latestApplication.applied_at, row.frequency ?? "", timeZone, new Date())}
+                    </p>
+                  ) : null}
+                </div>
+              ) : row.active ? (
+                <p className="mt-4 text-sm text-muted-foreground">Nenhuma aplicação anotada ainda.</p>
+              ) : null}
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {row.active ? (
+                  <Button asChild variant={selectedForDoseId === row.id && !editingApplicationId ? "default" : "outline"}>
+                    <Link href={treatmentHref({ aplicar: row.id })}>Anotar dose</Link>
+                  </Button>
+                ) : null}
+                <Button asChild variant="outline">
+                  <Link href={treatmentHref({ editar: row.id })}>Editar</Link>
+                </Button>
+                <DeleteMedication id={row.id} />
+              </div>
+
+              <ApplicationList applications={apps} timeZone={timeZone} />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -293,19 +425,7 @@ function doseText(application: { dosage: string | null; dosage_unit: string | nu
   return text || "Sem dose anotada";
 }
 
-function applicationDefaults(
-  application: {
-    id: string;
-    medication_id: string;
-    dosage: string | null;
-    dosage_unit: string | null;
-    application_site: string | null;
-    applied_at: string;
-    notes: string | null;
-  },
-  timeZone: string,
-  lista: string,
-): ApplicationFormDefaults {
+function applicationDefaults(application: ApplicationRow, timeZone: string): ApplicationFormDefaults {
   return {
     id: application.id,
     medication_id: application.medication_id,
@@ -314,32 +434,21 @@ function applicationDefaults(
     application_site: application.application_site ?? "",
     applied_at: formatDateTimeLocal(application.applied_at, timeZone),
     notes: application.notes ?? "",
-    lista,
+    lista: "",
   };
 }
 
 function ApplicationList({
   applications,
   timeZone,
-  lista,
 }: {
-  applications: {
-    id: string;
-    dosage: string | null;
-    dosage_unit: string | null;
-    application_site: string | null;
-    applied_at: string;
-    notes: string | null;
-  }[];
+  applications: ApplicationRow[];
   timeZone: string;
-  lista: string;
 }) {
-  if (applications.length === 0) {
-    return <p className="mt-4 text-sm text-muted-foreground">Nenhuma aplicação anotada.</p>;
-  }
+  if (applications.length === 0) return null;
 
   return (
-    <ul className="mt-4 grid gap-3">
+    <ul className="mt-5 grid gap-3">
       {applications.map((application) => {
         const dose = [application.dosage, application.dosage_unit].filter(Boolean).join(" ");
         return (
@@ -356,9 +465,9 @@ function ApplicationList({
             {application.notes ? <p className="mt-2 text-sm leading-relaxed">{application.notes}</p> : null}
             <div className="mt-3 flex flex-wrap gap-2">
               <Button asChild variant="outline">
-                <Link href={treatmentHref({ lista, aplicacao: application.id })}>Editar aplicação</Link>
+                <Link href={treatmentHref({ aplicacao: application.id })}>Editar aplicação</Link>
               </Button>
-              <DeleteApplication id={application.id} lista={lista} />
+              <DeleteApplication id={application.id} />
             </div>
           </li>
         );
@@ -370,7 +479,12 @@ function ApplicationList({
 export default function TratamentoPage({
   searchParams,
 }: {
-  searchParams: Promise<{ lista?: string; editar?: string; aplicar?: string; aplicacao?: string }>;
+  searchParams: Promise<{
+    novo?: string;
+    editar?: string;
+    aplicar?: string;
+    aplicacao?: string;
+  }>;
 }) {
   return (
     <Suspense fallback={<p className="text-sm text-muted-foreground" role="status">Carregando…</p>}>
@@ -378,4 +492,3 @@ export default function TratamentoPage({
     </Suspense>
   );
 }
-

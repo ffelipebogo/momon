@@ -56,10 +56,6 @@ export async function saveMedication(_state: FormState, formData: FormData): Pro
   redirect("/tratamento");
 }
 
-function treatmentPath(formData: FormData) {
-  return formData.get("lista") === "em-uso" ? "/tratamento?lista=em-uso" : "/tratamento";
-}
-
 export async function saveApplication(_state: FormState, formData: FormData): Promise<FormState> {
   const parsed = applicationSchema.safeParse(readForm(formData));
   if (!parsed.success) {
@@ -98,19 +94,21 @@ export async function saveApplication(_state: FormState, formData: FormData): Pr
   }
 
   revalidatePath("/tratamento");
-  redirect(treatmentPath(formData));
+  revalidatePath("/inicio");
+  redirect("/tratamento");
 }
 
 export async function deleteApplication(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
-    redirect(treatmentPath(formData));
+    redirect("/tratamento");
   }
 
   const { supabase } = await requireUser();
   await supabase.from("applications").delete().eq("id", id);
   revalidatePath("/tratamento");
-  redirect(treatmentPath(formData));
+  revalidatePath("/inicio");
+  redirect("/tratamento");
 }
 
 export async function deleteMedication(formData: FormData) {
