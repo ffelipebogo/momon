@@ -188,9 +188,9 @@ async function AlimentacaoContent({
           </ul>
         </section>
         <section>
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="section-title">Histórico</h2>
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="mb-5 grid gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 className="section-title">Histórico</h2>
               <SegmentedNav
                 label="Período"
                 items={[
@@ -198,12 +198,18 @@ async function AlimentacaoContent({
                   { href: "/alimentacao?lista=tudo", label: "Tudo", selected: lista === "tudo" },
                 ]}
               />
-              <form action="/alimentacao" className="flex items-center gap-2">
-                <label htmlFor="dia" className="sr-only">Dia</label>
-                <input id="dia" name="dia" type="date" defaultValue={day} className="field w-auto" />
-                <Button type="submit" variant="outline">Ver o dia</Button>
-              </form>
             </div>
+            <form action="/alimentacao" className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <div className="grid min-w-0 gap-2.5">
+                <label htmlFor="dia" className="text-sm font-medium">
+                  Dia específico
+                </label>
+                <input id="dia" name="dia" type="date" defaultValue={day} className="field max-w-full min-w-0" />
+              </div>
+              <Button type="submit" variant="outline" className="sm:mb-px">
+                Ver o dia
+              </Button>
+            </form>
           </div>
           {rows.length === 0 ? (
             <EmptyState title="Nenhuma refeição neste período" description="Café da manhã, almoço, jantar e lanches aparecem aqui." />

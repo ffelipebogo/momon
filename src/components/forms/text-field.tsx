@@ -13,13 +13,16 @@ export function TextField({
 }) {
   const messageId = error ? `${name}-error` : undefined;
 
+  const isDate =
+    props.type === "date" || props.type === "datetime-local" || props.type === "time" || props.type === "month";
+
   return (
-    <div className="grid gap-2.5">
+    <div className="grid min-w-0 gap-2.5">
       <Label htmlFor={name}>{label}</Label>
       <Input
         id={name}
         name={name}
-        className="h-11"
+        className={isDate ? "h-11 max-w-full min-w-0" : "h-11"}
         aria-invalid={error ? true : undefined}
         aria-describedby={messageId}
         {...props}

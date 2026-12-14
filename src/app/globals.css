@@ -216,7 +216,7 @@
 /* ---------- Estrutura ---------- */
 
 @utility panel {
-  @apply surface rounded-2xl p-6 md:p-7;
+  @apply surface min-w-0 rounded-2xl p-6 md:p-7;
 }
 
 @utility section-title {
@@ -254,7 +254,7 @@
 
 /* Pilha padrão de campos e blocos em formulários. */
 @utility stack-fields {
-  @apply grid gap-5;
+  @apply grid min-w-0 gap-5;
 }
 
 /* Campo de formulário: papel claro, borda com contraste 3:1, anel verde no foco. */
@@ -352,9 +352,38 @@
     background-color: var(--popover);
     color: var(--foreground);
   }
+  /*
+   * date / datetime-local têm largura intrínseca grande (sobretudo no WebKit)
+   * e estouram painéis estreitos no celular se o min-width: auto do flex/grid vencer.
+   */
+  input[type="date"],
+  input[type="datetime-local"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
   input[type="date"].field,
   input[type="datetime-local"].field {
-    padding-right: 0.5rem;
+    padding-inline: 0.75rem;
+    overflow: hidden;
+  }
+  input[type="date"]::-webkit-datetime-edit,
+  input[type="datetime-local"]::-webkit-datetime-edit {
+    min-width: 0;
+    padding: 0;
+  }
+  input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper {
+    min-width: 0;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    flex-shrink: 0;
+    margin-inline-start: 0.15rem;
+    cursor: pointer;
+    opacity: 0.72;
   }
   .dark input[type="date"],
   .dark input[type="datetime-local"] {
