@@ -2,50 +2,99 @@ import {
   Activity,
   Bell,
   BookOpen,
+  Camera,
   Droplet,
   FileText,
   House,
   Pill,
+  Ruler,
   Scale,
   UserRound,
   Utensils,
   type LucideIcon,
 } from "lucide-react";
 
-export type NavItem = {
-  href: "/inicio" | "/peso" | "/alimentacao" | "/tratamento" | "/perfil";
+export type AppHref =
+  | "/inicio"
+  | "/tratamento"
+  | "/alimentacao"
+  | "/hidratacao"
+  | "/sintomas"
+  | "/peso"
+  | "/medidas"
+  | "/fotos"
+  | "/cardapio"
+  | "/relatorios"
+  | "/lembretes"
+  | "/perfil";
+
+export type NavLink = {
+  href: AppHref;
   label: string;
-  short: string;
+  short?: string;
   icon: LucideIcon;
-  /** Páginas ligadas a este destino: a barra mostra o destino como o lugar atual. */
-  section?: readonly string[];
 };
 
-export type SecondaryNavItem = {
-  href: "/hidratacao" | "/sintomas" | "/cardapio" | "/lembretes" | "/relatorios";
-  label: string;
-  icon: LucideIcon;
+export type NavGroup = {
+  id: string;
+  label: string | null;
+  items: readonly NavLink[];
 };
 
-export const navItems: NavItem[] = [
-  { href: "/inicio", label: "Início", short: "Início", icon: House, section: ["/sintomas", "/relatorios"] },
+/** Todos os destinos do diário, agrupados para a lateral e o menu “Mais”. */
+export const navGroups: readonly NavGroup[] = [
+  {
+    id: "hoje",
+    label: null,
+    items: [{ href: "/inicio", label: "Início", short: "Início", icon: House }],
+  },
+  {
+    id: "registrar",
+    label: "Registrar",
+    items: [
+      { href: "/tratamento", label: "Tratamento", short: "Dose", icon: Pill },
+      { href: "/alimentacao", label: "Alimentação", short: "Comer", icon: Utensils },
+      { href: "/hidratacao", label: "Água", short: "Água", icon: Droplet },
+      { href: "/sintomas", label: "Sintomas", short: "Sintomas", icon: Activity },
+      { href: "/peso", label: "Peso", short: "Peso", icon: Scale },
+    ],
+  },
+  {
+    id: "acompanhar",
+    label: "Acompanhar",
+    items: [
+      { href: "/medidas", label: "Medidas", short: "Medidas", icon: Ruler },
+      { href: "/fotos", label: "Fotos", short: "Fotos", icon: Camera },
+      { href: "/cardapio", label: "Cardápio", short: "Cardápio", icon: BookOpen },
+      { href: "/relatorios", label: "Relatório", short: "Relatório", icon: FileText },
+    ],
+  },
+  {
+    id: "conta",
+    label: "Conta",
+    items: [
+      { href: "/lembretes", label: "Lembretes", short: "Lembretes", icon: Bell },
+      { href: "/perfil", label: "Perfil", short: "Perfil", icon: UserRound },
+    ],
+  },
+];
+
+/** Atalhos da barra inferior no celular. O quinto abre o menu completo. */
+export const bottomNavItems: readonly NavLink[] = [
+  { href: "/inicio", label: "Início", short: "Início", icon: House },
   { href: "/tratamento", label: "Tratamento", short: "Dose", icon: Pill },
-  { href: "/alimentacao", label: "Alimentação", short: "Comer", icon: Utensils, section: ["/hidratacao", "/cardapio"] },
-  { href: "/peso", label: "Progresso", short: "Progresso", icon: Scale },
-  { href: "/perfil", label: "Perfil", short: "Perfil", icon: UserRound, section: ["/lembretes"] },
+  { href: "/alimentacao", label: "Alimentação", short: "Comer", icon: Utensils },
+  { href: "/peso", label: "Peso", short: "Peso", icon: Scale },
 ];
 
-/** Só na barra lateral do desktop. No celular, essas páginas continuam ligadas pelo início, pela alimentação e pelo perfil. */
-export const secondaryNavItems: SecondaryNavItem[] = [
-  { href: "/hidratacao", label: "Água", icon: Droplet },
-  { href: "/sintomas", label: "Sintomas", icon: Activity },
-  { href: "/cardapio", label: "Cardápio", icon: BookOpen },
-  { href: "/lembretes", label: "Lembretes", icon: Bell },
-  { href: "/relatorios", label: "Relatório", icon: FileText },
-];
+export function flatNavItems() {
+  return navGroups.flatMap((group) => group.items);
+}
 
-export function activeNavIndex(pathname: string) {
-  return navItems.findIndex(
-    (item) => item.href === pathname || (item.section ?? []).some((path) => pathname === path),
-  );
+export function isNavActive(pathname: string, href: AppHref) {
+  return pathname === href;
+}
+
+export function bottomNavActiveIndex(pathname: string) {
+  return bottomNavItems.findIndex((item) => item.href === pathname);
 }

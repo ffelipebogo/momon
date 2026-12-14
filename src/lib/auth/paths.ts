@@ -1,6 +1,8 @@
 const PRIVATE_PATHS = [
   "/inicio",
   "/peso",
+  "/medidas",
+  "/fotos",
   "/alimentacao",
   "/cardapio",
   "/hidratacao",

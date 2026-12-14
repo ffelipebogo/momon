@@ -64,7 +64,13 @@ async function PerfilContent() {
         title="Perfil"
         description="Nome, objetivos e preferências desta conta. Tudo aqui é o que você anotou."
       />
-      <RelatedLinks links={[{ href: "/lembretes", label: "Lembretes" }]} />
+      <RelatedLinks
+        links={[
+          { href: "/lembretes", label: "Lembretes" },
+          { href: "/peso", label: "Peso" },
+          { href: "/hidratacao", label: "Água" },
+        ]}
+      />
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:items-start">
         <div className="min-w-0">

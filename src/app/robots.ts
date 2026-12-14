@@ -8,6 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/inicio",
         "/peso",
+        "/medidas",
+        "/fotos",
         "/alimentacao",
         "/cardapio",
         "/hidratacao",

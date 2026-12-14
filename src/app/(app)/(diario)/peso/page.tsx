@@ -9,9 +9,7 @@ import { DeleteWeight } from "@/components/weight/delete-weight";
 import { WeightChart } from "@/components/weight/weight-chart";
 import { WeightForm, type WeightFormDefaults } from "@/components/weight/weight-form";
 import { Button } from "@/components/ui/button";
-import { ConfirmDelete } from "@/components/confirm-delete";
-import { MeasurementForm, ProgressPhotoForm } from "@/components/progress/extra-forms";
-import { deleteMeasurement, deleteProgressPhoto } from "@/features/progress/actions";
+import { RelatedLinks } from "@/components/layout/related-links";
 import { bodyMassIndex } from "@/lib/body-mass";
 import { goalPaceLabel } from "@/lib/profile-options";
 import { forecastGoal, type WeightForecast } from "@/lib/weight-forecast";
@@ -20,7 +18,7 @@ import { ACCOUNT_TIMEZONE, formatDateTimeLabel, formatDateTimeLocal, periodStart
 import { requireUser } from "@/lib/supabase/session";
 
 export const metadata: Metadata = {
-  title: "Progresso",
+  title: "Peso",
 };
 
 const periods = [
@@ -112,21 +110,10 @@ async function PesoContent({
   ]);
 
   const rows = records ?? [];
-  const [{ data: weightSeries }, measurementsResult, photosResult] = await Promise.all([
-    supabase.from("weight_records").select("weight_kg, recorded_at").order("recorded_at", { ascending: true }),
-    supabase.from("body_measurements").select("id, name, value_cm, recorded_at").order("recorded_at", { ascending: false }),
-    supabase.from("progress_photos").select("id, photo_path, recorded_at").order("recorded_at", { ascending: false }),
-  ]);
-  const measurementsMissing = ["42703", "42P01", "PGRST205"].includes(measurementsResult.error?.code ?? "");
-  const photosMissing = ["42703", "42P01", "PGRST205"].includes(photosResult.error?.code ?? "");
-  const progressPhotos = photosMissing
-    ? []
-    : await Promise.all(
-        (photosResult.data ?? []).map(async (photo) => {
-          const signed = await supabase.storage.from("progress-photos").createSignedUrl(photo.photo_path, 60 * 30);
-          return { ...photo, photoUrl: signed.data?.signedUrl ?? null };
-        }),
-      );
+  const { data: weightSeries } = await supabase
+    .from("weight_records")
+    .select("weight_kg, recorded_at")
+    .order("recorded_at", { ascending: true });
   const forecast = forecastGoal(
     (weightSeries ?? []).map((row) => ({ at: row.recorded_at, kg: Number(row.weight_kg) })),
     goalNumber(profile?.goal_weight_kg),
@@ -164,59 +151,27 @@ async function PesoContent({
   return (
     <>
       <PageHeader
-        title="Progresso"
-        description="Peso, medidas e fotos no mesmo lugar. O ritmo e a data saem dos pesos que você registrou."
+        title="Peso"
+        description="Registros de peso, comparação com a meta e o ritmo que sai do que você anotou."
+      />
+      <RelatedLinks
+        links={[
+          { href: "/medidas", label: "Medidas" },
+          { href: "/fotos", label: "Fotos" },
+          { href: "/perfil", label: "Meta no perfil" },
+        ]}
       />
       <Workspace
         compose={
-          <>
-            <section className="panel grid min-w-0 gap-4">
-              <h2 className="section-title">{editing ? "Editar registro" : "Novo registro"}</h2>
-              {editing ? (
-                <Button asChild variant="outline">
-                  <Link href={periodHref(period.id)}>Cancelar</Link>
-                </Button>
-              ) : null}
-              <WeightForm key={defaults.id || "novo"} defaults={defaults} />
-            </section>
-            <section className="panel grid min-w-0 gap-4">
-              <h2 className="section-title">Medidas</h2>
-              <p className="text-sm text-muted-foreground">Cintura, quadril ou outro nome que você quiser. O valor é o que você medir.</p>
-              {measurementsMissing ? <p role="alert" className="text-sm text-destructive">As medidas nomeadas entram depois da migration nova.</p> : <MeasurementForm />}
-              {(measurementsResult.data ?? []).length > 0 ? (
-                <ul className="grid">
-                  {(measurementsResult.data ?? []).map((item) => (
-                    <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-border py-3 text-sm">
-                      <span>{item.name}: {decimalInput(item.value_cm)} cm. {formatDateTimeLabel(item.recorded_at, timeZone)}</span>
-                      <ConfirmDelete action={deleteMeasurement} id={item.id} question="Apagar esta medida?" />
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-            <section className="panel grid min-w-0 gap-4">
-              <h2 className="section-title">Fotos</h2>
-              {photosMissing ? <p role="alert" className="text-sm text-destructive">As fotos entram depois da migration nova.</p> : <ProgressPhotoForm />}
-              {progressPhotos.length > 0 ? (
-                <ul className="grid">
-                  {progressPhotos.map((photo) => (
-                    <li key={photo.id} className="border-t border-border py-4">
-                      <p className="text-sm text-muted-foreground">{formatDateTimeLabel(photo.recorded_at, timeZone)}</p>
-                      {photo.photoUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={photo.photoUrl} alt="Foto de progresso" className="mt-3 max-h-64 rounded-xl" />
-                      ) : (
-                        <p className="mt-2 text-sm text-muted-foreground">A foto está guardada, mas não deu para abrir agora.</p>
-                      )}
-                      <div className="mt-3">
-                        <ConfirmDelete action={deleteProgressPhoto} id={photo.id} question="Apagar esta foto?" />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          </>
+          <section className="panel grid min-w-0 gap-4">
+            <h2 className="section-title">{editing ? "Editar registro" : "Novo registro"}</h2>
+            {editing ? (
+              <Button asChild variant="outline">
+                <Link href={periodHref(period.id)}>Cancelar</Link>
+              </Button>
+            ) : null}
+            <WeightForm key={defaults.id || "novo"} defaults={defaults} />
+          </section>
         }
       >
         <section className="panel min-w-0" aria-labelledby="comparacao">

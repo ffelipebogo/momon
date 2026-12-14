@@ -34,17 +34,17 @@ export async function saveMeasurement(_state: FormState, formData: FormData): Pr
     return { ...initialFormState, error: "As medidas nomeadas entram depois da migration nova." };
   }
   if (error) return { ...initialFormState, error: "Não foi possível guardar a medida." };
-  revalidatePath("/peso");
-  redirect("/peso");
+  revalidatePath("/medidas");
+  redirect("/medidas");
 }
 
 export async function deleteMeasurement(formData: FormData) {
   const id = String(formData.get("id") ?? "");
-  if (!uuid.test(id)) redirect("/peso");
+  if (!uuid.test(id)) redirect("/medidas");
   const { supabase } = await requireUser();
   await supabase.from("body_measurements").delete().eq("id", id);
-  revalidatePath("/peso");
-  redirect("/peso");
+  revalidatePath("/medidas");
+  redirect("/medidas");
 }
 
 export async function saveProgressPhoto(_state: FormState, formData: FormData): Promise<FormState> {
@@ -73,18 +73,18 @@ export async function saveProgressPhoto(_state: FormState, formData: FormData): 
     if (missingTable(error)) return { ...initialFormState, error: "As fotos de progresso entram depois da migration nova." };
     return { ...initialFormState, error: "Não foi possível guardar a foto." };
   }
-  revalidatePath("/peso");
-  redirect("/peso");
+  revalidatePath("/fotos");
+  redirect("/fotos");
 }
 
 export async function deleteProgressPhoto(formData: FormData) {
   const id = String(formData.get("id") ?? "");
-  if (!uuid.test(id)) redirect("/peso");
+  if (!uuid.test(id)) redirect("/fotos");
   const { supabase } = await requireUser();
   const { data } = await supabase.from("progress_photos").select("photo_path").eq("id", id).maybeSingle();
   await supabase.from("progress_photos").delete().eq("id", id);
   if (data?.photo_path) await supabase.storage.from("progress-photos").remove([data.photo_path]);
-  revalidatePath("/peso");
-  redirect("/peso");
+  revalidatePath("/fotos");
+  redirect("/fotos");
 }
 

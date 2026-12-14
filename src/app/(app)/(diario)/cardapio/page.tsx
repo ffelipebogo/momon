@@ -23,7 +23,10 @@ async function CardapioContent() {
   const { supabase, userId } = await requireUser();
   const profileResult = await supabase.from("profiles").select("calorie_goal, protein_goal_g").eq("id", userId).maybeSingle();
   const mealsResult = await supabase.from("menu_meals").select("id, name, calories, protein_g").order("name");
-  const missing = ["42703", "42P01", "PGRST205"].includes(profileResult.error?.code ?? "") || ["42703", "42P01", "PGRST205"].includes(mealsResult.error?.code ?? "");
+  const missingCodes = ["PGRST204", "42703", "42P01", "PGRST205"];
+  const missing =
+    missingCodes.includes(profileResult.error?.code ?? "") ||
+    missingCodes.includes(mealsResult.error?.code ?? "");
   const meals = (mealsResult.data ?? []).map((meal) => ({
     id: meal.id,
     name: meal.name,
@@ -38,7 +41,13 @@ async function CardapioContent() {
     <>
       <PageHeader eyebrow="Diário" title="Cardápio" description="Refeições com as calorias e a proteína que você cadastrou." />
       <RelatedLinks links={[{ href: "/alimentacao", label: "Alimentação" }]} />
-      {missing ? <p role="alert" className="mb-8 text-sm text-destructive">O cardápio entra depois da migration nova.</p> : null}
+      {missing ? (
+        <p role="alert" className="mb-8 text-sm text-destructive">
+          Falta aplicar a migration no Supabase: rode o arquivo{" "}
+          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">supabase/apply_pending_extensions.sql</code>{" "}
+          no SQL Editor do projeto. Sem isso, cardápio, medidas e fotos não gravam.
+        </p>
+      ) : null}
       <Workspace
         compose={
           <>

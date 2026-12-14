@@ -77,7 +77,7 @@ Sombras são variáveis (`--shadow-surface`, `--shadow-raised`, `--shadow-overla
 
 Misturas com `transparent` usam `color-mix(in srgb, …)`. Em `oklch`, o Chrome perde o matiz e a cor puxa para o vermelho.
 
-No desktop, a barra lateral é plana, separada por uma linha; o item ativo é uma folha clara com ícone verde. Ela tem o grupo Diário (Água, Sintomas, Cardápio, Lembretes, Relatório). No celular, a barra inferior é plana, com cinco destinos e um traço verde que desliza até o ativo. Água e cardápio acendem Alimentação; sintomas e relatório, Início; lembretes, Perfil.
+No desktop, a barra lateral lista todas as páginas em grupos (Registrar, Acompanhar, Conta); o item ativo é uma folha clara com ícone verde. No celular, a barra inferior tem quatro atalhos (Início, Dose, Comer, Peso) mais "Mais", que abre o mesmo menu completo numa sheet. Peso, medidas e fotos são páginas separadas.
 
 O Início segue a direção A: uma faixa "Hoje" com dose, água e peso lado a lado, depois "Anotar agora" (atalhos) e "Acompanhar" (lista com contagens).
 
@@ -93,4 +93,4 @@ Microinteração fica no CSS. Não entrou biblioteca de movimento: GSAP, Motion,
 
 Figtree e Fraunces carregam só os pesos 400 e 500, com troca imediata. Os testes de data e de validação usam o test runner do Node. Playwright e o pacote do Lighthouse ficaram de fora: o primeiro seria dependência nova, e o segundo rodou uma vez com `npx` na página pública.
 
-A barra continua com cinco destinos. Água, sintomas, lembretes e relatório são páginas ligadas pelo início, pelo perfil ou pela alimentação. Lembrete aparece no diário. O app pode ser instalado, e o service worker só guarda ícone e arquivos de `/_next/static`. Página, documento e rota autenticada vão à rede e não entram no cache. Aviso push do navegador continua de fora: exigiria chave e permissão, e a tela de lembretes já diz que o celular não é avisado. O PDF do relatório é a impressão do navegador. Uma biblioteca de PDF só repetiria a página.
+A barra inferior no celular fica com quatro atalhos e o menu "Mais". Todas as funções também estão na lateral do desktop. Lembrete aparece no diário. O app pode ser instalado, e o service worker só guarda ícone e arquivos de `/_next/static`. Página, documento e rota autenticada vão à rede e não entram no cache. Aviso push do navegador continua de fora: exigiria chave e permissão, e a tela de lembretes já diz que o celular não é avisado. O PDF do relatório é a impressão do navegador. Uma biblioteca de PDF só repetiria a página.

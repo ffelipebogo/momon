@@ -150,6 +150,16 @@ async function InicioContent() {
       text: `${symptoms ?? 0} ${symptoms === 1 ? "anotação" : "anotações"}`,
     },
     {
+      href: "/medidas" as const,
+      title: "Medidas",
+      text: "Cintura, quadril e outras",
+    },
+    {
+      href: "/fotos" as const,
+      title: "Fotos",
+      text: "Fotos de progresso",
+    },
+    {
       href: "/cardapio" as const,
       title: "Cardápio",
       text: "Metas e refeições cadastradas",
@@ -243,7 +253,7 @@ async function InicioContent() {
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-sm text-muted-foreground">Último peso</h3>
               <Link href="/peso" className="text-link text-sm">
-                Progresso
+                Peso
               </Link>
             </div>
             <p className="mt-3 font-heading text-[2.375rem] leading-none tracking-tight">
