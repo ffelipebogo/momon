@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Momon
 
-## Getting Started
+Diário pessoal de peso, alimentação, hidratação, medicamentos e sintomas. Cada conta vê só os próprios registros. O Momon não diagnostica e não prescreve.
 
-First, run the development server:
+Esta versão tem a conta, o perfil, peso, alimentação, água, medicamentos, aplicações, sintomas, lembretes e um relatório do período. O PDF do relatório sai pela impressão do navegador. O app pode ser instalado na tela de início; o diário não fica em cache no aparelho. Aviso no celular ainda não existe.
+
+## Requisitos
+
+- Node.js 20 ou mais recente
+- npm
+
+## Executar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variáveis de ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copie `.env.example` para `.env.local` se quiser fixar a URL pública.
 
-## Learn More
+As chaves do Supabase ficam em `.env.local`, que o Git ignora. Não commite esse arquivo. A chave `service_role` não entra no navegador.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Supabase
 
-## Deploy on Vercel
+O projeto já tem URL e chave publicável em `.env.local`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+A migration `supabase/migrations/20261212000000_init.sql` cria as tabelas, os limites, o catálogo comum de sintomas e as políticas de isolamento. Ela já foi executada neste projeto. Num projeto novo:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Abra o SQL Editor do projeto no painel do Supabase.
+2. Cole o conteúdo da migration e rode.
+3. Desligue a confirmação de e-mail no projeto de desenvolvimento.
+4. Rode `npm run test:isolation`.
+
+O teste cria duas contas, grava um peso e um medicamento numa delas e verifica que a outra não lê, não altera, não apaga e não se vincula a esses registros. A confirmação de e-mail, se estiver ligada, impede o teste de obter sessão. No projeto de desenvolvimento, desligue a confirmação só enquanto for testar, ou confirme as duas contas no painel.
+
+Apagar a conta no Auth apaga o perfil e os registros. A chave `service_role` não entra no aplicativo.
+
+## Conta
+
+Rotas públicas: `/entrar`, `/criar-conta`, `/recuperar-senha`, `/redefinir-senha`. O retorno do e-mail passa por `/auth/callback`. No painel do Supabase, a URL de redirecionamento local é `http://localhost:3000/auth/callback`.
+
+Depois do cadastro a pessoa completa o perfil em `/comecar`. Dá para pular. Nome, meta e um peso inicial, se forem preenchidos, aparecem no início. O Momon só guarda o que foi anotado.
+
+## Estado
+
+Veja `IMPLEMENTATION_STATUS.md` para o que já foi feito e o que depende de você. Decisões em `DECISIONS.md`. Vocabulário em `GLOSSARY.md`.
