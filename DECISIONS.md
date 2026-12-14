@@ -63,29 +63,33 @@ O proxy renova a sessão, manda o navegador não cachear a resposta autenticada 
 
 ## Visual
 
-Vidro mineral sobre papel quente. Fraunces nos títulos, Figtree na interface (400, 500 e 600). O modo escuro segue o sistema, via `next-themes`, e troca o papel por uma tinta verde-escura.
+Papel premium: papel quente, superfícies sólidas, bordas finas e sombras curtas. Fraunces nos títulos e nos números grandes, Figtree na interface (400, 500 e 600). O modo escuro segue o sistema, via `next-themes`, e troca o papel por um carvão quente.
 
-O vidro só existe porque há luz atrás: uma camada fixa `.ambient`, no layout raiz, pinta três manchas suaves (verde, âmbar, azul) com gradientes, sem `filter`. Os tokens ficam em `globals.css`, em três níveis:
+Não há vidro nem `backdrop-filter`. A direção de vidro (B) foi testada e trocada pela A: num diário de saúde, contraste estável e leitura vêm antes do efeito, e superfícies sólidas não pesam em aparelho fraco. Os tokens ficam em `globals.css`:
 
-- `glass`: superfícies de conteúdo (cards, painéis de formulário, listas). Blur de 16px.
-- `glass-float`: o que flutua sobre o conteúdo (barra lateral, barra inferior, cabeçalho público, moldura de entrada). Blur de 24px.
-- `glass-overlay`: diálogo, sheet, popover e toast. Mais opaco, blur de 32px, para leitura.
+- `surface`: cards, painéis de formulário e listas.
+- `surface-float`: blocos que se destacam da página (moldura de entrar e de começar).
+- `surface-overlay`: diálogo, sheet, popover e toast.
+- `surface-control`: botão secundário; o fundo aquece no hover e afunda no clique.
+- `btn-solid`: ação principal, verde mineral com um fio de luz no topo; escurece no hover (`--primary-hover`).
 
-Botões: `btn-solid` (verde com luz no topo) e `glass-control` (vidro que clareia no hover e afunda no clique). Campos (`field`) são superfícies claras dentro do vidro, sem blur próprio, para não empilhar desfoque. A cor do vidro, o brilho do topo, a borda e as sombras internas e externas são variáveis; o fallback sem `backdrop-filter`, `prefers-reduced-transparency`, `forced-colors` e a impressão trocam essas variáveis por superfícies opacas.
+Sombras são variáveis (`--shadow-surface`, `--shadow-raised`, `--shadow-overlay`) e somem na impressão. A borda dos campos (`--input`) tem contraste de 3:1 com o fundo; a borda das superfícies é só divisória.
 
 Misturas com `transparent` usam `color-mix(in srgb, …)`. Em `oklch`, o Chrome perde o matiz e a cor puxa para o vermelho.
 
-A barra inferior é uma cápsula de vidro só, com um indicador que desliza até o destino. Água e cardápio acendem Alimentação; sintomas e relatório, Início; lembretes, Perfil. No desktop, a barra lateral ganha o grupo Diário com essas cinco páginas; o celular continua com cinco destinos.
+No desktop, a barra lateral é plana, separada por uma linha; o item ativo é uma folha clara com ícone verde. Ela tem o grupo Diário (Água, Sintomas, Cardápio, Lembretes, Relatório). No celular, a barra inferior é plana, com cinco destinos e um traço verde que desliza até o ativo. Água e cardápio acendem Alimentação; sintomas e relatório, Início; lembretes, Perfil.
+
+O Início segue a direção A: uma faixa "Hoje" com dose, água e peso lado a lado, depois "Anotar agora" (atalhos) e "Acompanhar" (lista com contagens).
 
 A partir de 1280px, as páginas de registro usam duas colunas (`Workspace`): o formulário à esquerda e o histórico à direita. Filtros de período e lista são um controle segmentado (`SegmentedNav`), não uma fileira de botões.
 
-Espaçamento e breakpoints usam a escala do Tailwind. Raio base de 14px. O botão padrão tem 44px de altura para toque.
+Espaçamento e breakpoints usam a escala do Tailwind. Raio base de 10px. O botão padrão tem 44px de altura para toque.
 
 ## O que ficou de fora de propósito
 
 A conta entra por e-mail e senha. Se a confirmação de e-mail estiver ligada, o cadastro mostra que o link foi enviado e não finge que a pessoa já entrou. Neste projeto de desenvolvimento a confirmação está desligada, então o cadastro já devolve a sessão. O link de redefinição passa por `/auth/callback`. A URL `http://localhost:3000/auth/callback` precisa estar autorizada no painel se o link for recusado.
 
-Microinteração fica no CSS. Não entrou biblioteca de movimento: GSAP, Motion, Lottie e Three.js não têm o que fazer aqui que uma transição de CSS não faça. A entrada das páginas (`enter`), o indicador da barra e o hover dos cartões são CSS e respeitam `prefers-reduced-motion`. Aviso fixo do diário é uma nota, não um alerta que interrompe o leitor de tela. Quem pede menos movimento não vê o deslocamento do botão nem o ícone girando.
+Microinteração fica no CSS. Não entrou biblioteca de movimento: GSAP, Motion, Lottie e Three.js não têm o que fazer aqui que uma transição de CSS não faça. A entrada das páginas (`enter`), o indicador da barra e o hover dos controles são CSS e respeitam `prefers-reduced-motion`. Aviso fixo do diário é uma nota, não um alerta que interrompe o leitor de tela. Quem pede menos movimento não vê o deslocamento do botão nem o ícone girando.
 
 Figtree e Fraunces carregam só os pesos 400 e 500, com troca imediata. Os testes de data e de validação usam o test runner do Node. Playwright e o pacote do Lighthouse ficaram de fora: o primeiro seria dependência nova, e o segundo rodou uma vez com `npx` na página pública.
 

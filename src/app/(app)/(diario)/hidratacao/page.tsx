@@ -113,7 +113,7 @@ async function HidratacaoContent({
                 {total === 0 ? "Nada anotado hoje." : `${width}% da meta.`}
               </p>
               <div
-                className="mt-4 h-2.5 overflow-hidden rounded-full bg-foreground/[0.07]"
+                className="mt-4 h-2.5 overflow-hidden rounded-full bg-muted"
                 role="progressbar"
                 aria-label="Volume anotado hoje em relação à meta"
                 aria-valuemin={0}
@@ -122,7 +122,7 @@ async function HidratacaoContent({
                 aria-valuetext={`${total} de ${goal} ml hoje`}
               >
                 <div
-                  className="h-full rounded-full bg-primary transition-[width] duration-700 ease-(--ease-glass)"
+                  className="h-full rounded-full bg-primary transition-[width] duration-700 ease-(--ease-soft)"
                   style={{ width: `${width}%` }}
                 />
               </div>

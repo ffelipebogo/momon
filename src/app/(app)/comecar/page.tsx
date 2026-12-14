@@ -26,7 +26,7 @@ async function ComecarContent() {
       <main id="conteudo" tabIndex={-1} className="flex w-full flex-1 flex-col items-center justify-center px-4 py-10 outline-none">
         <div className="w-full max-w-lg">
           <Wordmark className="mx-auto mb-6 block w-fit text-2xl" />
-          <div className="glass-float enter rounded-3xl p-6 sm:p-8">
+          <div className="surface-float enter rounded-3xl p-6 sm:p-8">
             <OnboardingWizard defaultName={profile?.full_name ?? ""} />
           </div>
         </div>

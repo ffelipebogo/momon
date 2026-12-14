@@ -343,7 +343,7 @@ function ApplicationList({
       {applications.map((application) => {
         const dose = [application.dosage, application.dosage_unit].filter(Boolean).join(" ");
         return (
-          <li key={application.id} className="rounded-xl border border-foreground/[0.06] bg-foreground/[0.035] px-4 py-3.5">
+          <li key={application.id} className="rounded-xl border border-border bg-muted/50 px-4 py-3.5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-medium">{dose || "Sem dose anotada"}</p>
               <time dateTime={application.applied_at} className="text-sm text-muted-foreground">

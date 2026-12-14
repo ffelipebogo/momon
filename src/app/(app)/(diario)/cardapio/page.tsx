@@ -64,7 +64,7 @@ async function CardapioContent() {
             <div className="mt-4">
               <ul className="grid gap-2 text-sm">
                 {suggestion.meals.map((meal) => (
-                  <li key={meal.id} className="flex flex-wrap justify-between gap-2 rounded-xl bg-foreground/[0.04] px-3.5 py-2.5">
+                  <li key={meal.id} className="flex flex-wrap justify-between gap-2 rounded-lg bg-muted/70 px-3.5 py-2.5">
                     <span className="font-medium">{meal.name}</span>
                     <span className="text-muted-foreground">{decimalInput(meal.calories)} kcal · {decimalInput(meal.proteinG)} g de proteína</span>
                   </li>

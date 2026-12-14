@@ -21,11 +21,11 @@ const points = [
   },
 ];
 
-/** Ilustração do diário: a mesma linguagem de vidro do app, sem dado de ninguém. */
+/** Ilustração do diário: a mesma linguagem do app, sem dado de ninguém. */
 function DiaryPreview() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-full max-w-md select-none lg:mx-0">
-      <div className="glass-float rounded-3xl p-6">
+      <div className="surface-float rounded-3xl p-6">
         <p className="eyebrow">Próxima aplicação</p>
         <p className="mt-4 font-heading text-5xl leading-none tracking-tight">em 2 dias</p>
         <p className="mt-3 text-sm text-muted-foreground">Pela frequência que você anotou.</p>
@@ -36,14 +36,14 @@ function DiaryPreview() {
         </div>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <div className="glass rounded-2xl p-5">
+        <div className="surface rounded-2xl p-5">
           <p className="text-sm text-muted-foreground">Água</p>
           <p className="mt-2 font-heading text-3xl leading-none">1.250<span className="ml-1 text-base text-muted-foreground">ml</span></p>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-foreground/[0.07]">
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
             <div className="h-full w-3/5 rounded-full bg-primary" />
           </div>
         </div>
-        <div className="glass rounded-2xl p-5">
+        <div className="surface rounded-2xl p-5">
           <p className="text-sm text-muted-foreground">Peso</p>
           <svg viewBox="0 0 120 44" className="mt-3 h-11 w-full text-primary">
             <path d="M4 8 C 30 12, 44 18, 62 22 S 96 34, 116 38" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />

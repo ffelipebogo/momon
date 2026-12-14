@@ -18,17 +18,17 @@ export function SegmentedNav({
   className?: string;
 }) {
   return (
-    <nav aria-label={label} className={cn("glass-control inline-flex max-w-full gap-1 overflow-x-auto rounded-xl p-1", className)}>
+    <nav aria-label={label} className={cn("inline-flex max-w-full gap-1 overflow-x-auto rounded-xl border border-border bg-muted p-1", className)}>
       {items.map((item) => (
         <Link
           key={item.href + item.label}
           href={item.href}
           aria-current={item.selected ? "page" : undefined}
           className={cn(
-            "inline-flex h-10 shrink-0 items-center rounded-[0.65rem] px-4 text-sm outline-none transition-[background-color,color,box-shadow] duration-200 focus-visible:ring-3 focus-visible:ring-ring/55",
+            "inline-flex h-10 shrink-0 items-center rounded-lg px-4 text-sm outline-none transition-[background-color,color,box-shadow] duration-200 focus-visible:ring-3 focus-visible:ring-ring/55",
             item.selected
-              ? "bg-card font-semibold text-foreground shadow-[0_1px_0_oklch(1_0_0/80%)_inset,0_4px_12px_-4px_oklch(0.3_0.04_160/30%)] dark:bg-foreground/15"
-              : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
+              ? "bg-card font-semibold text-foreground shadow-[0_1px_0_var(--border),0_4px_12px_-6px_oklch(0.3_0.03_60/35%)] dark:bg-foreground/12"
+              : "text-muted-foreground hover:bg-card/60 hover:text-foreground dark:hover:bg-foreground/6",
           )}
         >
           {item.label}

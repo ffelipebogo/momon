@@ -49,7 +49,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F6F2EB" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F1B18" },
+    { media: "(prefers-color-scheme: dark)", color: "#1A1714" },
   ],
 };
 
@@ -61,7 +61,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <div aria-hidden="true" className="ambient print:hidden" />
         <Providers>
           <RegisterServiceWorker />
           {children}

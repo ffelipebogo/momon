@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { addHydration } from "@/features/hydration/actions";
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 const quickWater = [250, 500];
 
-const tileLink =
-  "glass group flex min-h-36 flex-col rounded-2xl p-5 outline-none transition-[transform,box-shadow] duration-300 ease-(--ease-glass) hover:-translate-y-0.5 hover:shadow-[var(--glass-inset),var(--glass-drop-float)] focus-visible:ring-3 focus-visible:ring-ring/55 motion-reduce:hover:translate-y-0";
+const quickTile =
+  "flex min-h-[4.75rem] flex-col justify-center rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/55";
 
 function frequencyOf(value: { frequency: string | null } | { frequency: string | null }[] | null) {
   if (!value) return "";
@@ -127,21 +127,42 @@ async function InicioContent() {
       ? `${medications} ${medications === 1 ? "medicamento cadastrado" : "medicamentos cadastrados"}, sem aplicação anotada.`
       : "Cadastre um medicamento para acompanhar as aplicações.";
 
-  const followTiles = [
+  const quickLinks = [
+    {
+      href: lastApplication ? `/tratamento?aplicar=${lastApplication.medication_id}` : "/tratamento",
+      title: "Aplicação",
+      text: "Dose e local",
+    },
+    { href: "/alimentacao", title: "Refeição", text: "Descrição ou foto" },
+    { href: "/peso", title: "Peso", text: "Medida do dia" },
+    { href: "/sintomas", title: "Sintoma", text: "Intensidade 1 a 5" },
+  ];
+
+  const followRows = [
+    {
+      href: "/alimentacao" as const,
+      title: "Alimentação",
+      text: `${meals ?? 0} ${meals === 1 ? "refeição hoje" : "refeições hoje"}`,
+    },
+    {
+      href: "/sintomas" as const,
+      title: "Sintomas",
+      text: `${symptoms ?? 0} ${symptoms === 1 ? "anotação" : "anotações"}`,
+    },
     {
       href: "/cardapio" as const,
       title: "Cardápio",
-      text: "Metas e refeições que você cadastrou.",
+      text: "Metas e refeições cadastradas",
     },
     {
       href: "/lembretes" as const,
       title: "Lembretes",
-      text: reminder ? `${reminder.title}. ${formatDateTimeLabel(reminder.scheduled_at, timeZone)}.` : "Nenhum lembrete ativo.",
+      text: reminder ? `${reminder.title} · ${formatDateTimeLabel(reminder.scheduled_at, timeZone)}` : "Nenhum lembrete ativo",
     },
     {
       href: "/relatorios" as const,
       title: "Relatório",
-      text: "O período, só com o que está anotado.",
+      text: "O período, só com o que está anotado",
     },
   ];
 
@@ -157,49 +178,45 @@ async function InicioContent() {
         <h2 id="hoje" className="sr-only">
           Hoje
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <article className="panel flex min-h-52 flex-col sm:col-span-2">
+        <div className="surface grid divide-y divide-border rounded-2xl lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <article className="flex flex-col p-5 md:p-6">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-sm text-muted-foreground">Próxima aplicação</h3>
               <Link href="/tratamento" className="text-link text-sm">
                 Tratamento
               </Link>
             </div>
-            <p className="mt-auto pt-6 font-heading text-[2.75rem] leading-none tracking-tight md:text-6xl">
-              {doseHeadline}
-            </p>
+            <p className="mt-3 font-heading text-[2.375rem] leading-none tracking-tight">{doseHeadline}</p>
             <p className="mt-3 text-sm text-muted-foreground">{doseDetail}</p>
             {lastApplication ? (
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                <p className="text-sm">
-                  Última: {formatDateTimeLabel(lastApplication.applied_at, timeZone)} · {applicationDose(lastApplication)}
-                </p>
-                <Button asChild>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Última: {formatDateTimeLabel(lastApplication.applied_at, timeZone)} · {applicationDose(lastApplication)}
+              </p>
+            ) : null}
+            <div className="mt-auto pt-5">
+              <Button asChild className="w-full sm:w-auto">
+                {lastApplication ? (
                   <Link href={`/tratamento?aplicar=${lastApplication.medication_id}`}>Anotar aplicação</Link>
-                </Button>
-              </div>
-            ) : (
-              <div className="mt-5 border-t border-border pt-4">
-                <Button asChild>
+                ) : (
                   <Link href="/tratamento">{medications ? "Ver medicamentos" : "Cadastrar medicamento"}</Link>
-                </Button>
-              </div>
-            )}
+                )}
+              </Button>
+            </div>
           </article>
 
-          <article className="panel flex flex-col">
+          <article className="flex flex-col p-5 md:p-6">
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-sm text-muted-foreground">Água hoje</h3>
               <Link href="/hidratacao" className="text-link text-sm">
                 Detalhes
               </Link>
             </div>
-            <p className="mt-4 font-heading text-4xl leading-none tracking-tight">
+            <p className="mt-3 font-heading text-[2.375rem] leading-none tracking-tight">
               {waterMl}
               <span className="ml-1 text-lg text-muted-foreground">/ {waterGoal} ml</span>
             </p>
             <div
-              className="mt-4 h-2.5 overflow-hidden rounded-full bg-foreground/[0.07]"
+              className="mt-4 h-1.5 overflow-hidden rounded-full bg-muted"
               role="progressbar"
               aria-label="Água anotada hoje em relação à meta"
               aria-valuemin={0}
@@ -222,12 +239,14 @@ async function InicioContent() {
             </div>
           </article>
 
-          <Link href="/peso" className={tileLink}>
-            <span className="flex items-start justify-between gap-3 text-sm text-muted-foreground">
-              Progresso
-              <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-            <span className="mt-4 font-heading text-4xl leading-none tracking-tight">
+          <article className="flex flex-col p-5 md:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="text-sm text-muted-foreground">Último peso</h3>
+              <Link href="/peso" className="text-link text-sm">
+                Progresso
+              </Link>
+            </div>
+            <p className="mt-3 font-heading text-[2.375rem] leading-none tracking-tight">
               {current != null ? (
                 <>
                   {decimal(current)}
@@ -236,58 +255,57 @@ async function InicioContent() {
               ) : (
                 "Nenhum peso"
               )}
-            </span>
-            <span className="mt-auto pt-4 text-sm text-muted-foreground">
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
               {goal != null ? `Meta de ${decimal(goal)} kg` : "Sem meta no perfil"}
               {journey != null ? ` · ${journey}% do caminho` : ""}
-            </span>
+            </p>
             {journey != null ? (
-              <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-foreground/[0.07]">
-                <span className="block h-full rounded-full bg-primary/80" style={{ width: `${journey}%` }} />
+              <span aria-hidden="true" className="mt-4 block h-1.5 overflow-hidden rounded-full bg-muted">
+                <span className="block h-full rounded-full bg-primary" style={{ width: `${journey}%` }} />
               </span>
             ) : null}
-          </Link>
-
-          <Link href="/alimentacao" className={tileLink}>
-            <span className="flex items-start justify-between gap-3 text-sm text-muted-foreground">
-              Alimentação
-              <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-            <span className="mt-4 font-heading text-4xl leading-none tracking-tight">{meals ?? 0}</span>
-            <span className="mt-auto pt-4 text-sm text-muted-foreground">
-              {meals === 1 ? "refeição anotada hoje" : "refeições anotadas hoje"}
-            </span>
-          </Link>
-
-          <Link href="/sintomas" className={tileLink}>
-            <span className="flex items-start justify-between gap-3 text-sm text-muted-foreground">
-              Sintomas
-              <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-            <span className="mt-4 font-heading text-4xl leading-none tracking-tight">{symptoms ?? 0}</span>
-            <span className="mt-auto pt-4 text-sm text-muted-foreground">
-              {symptoms === 1 ? "anotação no diário" : "anotações no diário"}
-            </span>
-          </Link>
+          </article>
         </div>
       </section>
 
-      <section aria-labelledby="acompanhar" className="enter mt-12 [animation-delay:120ms]">
-        <h2 id="acompanhar" className="section-title">
-          Acompanhar
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          {followTiles.map((item) => (
-            <Link key={item.href} href={item.href} className={`${tileLink} min-h-32`}>
-              <span className="flex items-start justify-between gap-3">
-                <span className="font-heading text-xl leading-tight">{item.title}</span>
-                <ArrowUpRight aria-hidden="true" className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-              <span className="mt-auto pt-3 text-sm text-muted-foreground">{item.text}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <div className="enter mt-10 grid gap-10 [animation-delay:120ms] lg:grid-cols-2 lg:gap-6">
+        <section aria-labelledby="anotar">
+          <h2 id="anotar" className="section-title">
+            Anotar agora
+          </h2>
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            {quickLinks.map((item) => (
+              <Link key={item.title} href={item.href} className={quickTile}>
+                {item.title}
+                <span className="mt-1 text-xs font-normal text-muted-foreground">{item.text}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="acompanhar">
+          <h2 id="acompanhar" className="section-title">
+            Acompanhar
+          </h2>
+          <ul className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
+            {followRows.map((item) => (
+              <li key={item.href} className="border-b border-border last:border-b-0">
+                <Link
+                  href={item.href}
+                  className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 text-sm outline-none transition-colors duration-150 hover:bg-muted focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/55 focus-visible:ring-inset"
+                >
+                  <span className="min-w-0">
+                    <span className="font-medium">{item.title}</span>
+                    <span className="text-muted-foreground"> · {item.text}</span>
+                  </span>
+                  <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </>
   );
 }
@@ -303,13 +321,11 @@ export default function InicioPage() {
 function InicioSkeleton() {
   return (
     <div role="status" aria-label="Carregando o início">
-      <div className="mb-10 h-24 max-w-md animate-pulse rounded-2xl bg-foreground/[0.05] motion-reduce:animate-none" />
+      <div className="mb-10 h-24 max-w-md animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="glass h-52 rounded-2xl sm:col-span-2" />
-        <div className="glass h-52 rounded-2xl" />
-        <div className="glass h-36 rounded-2xl" />
-        <div className="glass h-36 rounded-2xl" />
-        <div className="glass h-36 rounded-2xl" />
+        <div className="surface h-56 rounded-2xl sm:col-span-2 lg:col-span-3" />
+        <div className="surface h-44 rounded-2xl" />
+        <div className="surface h-44 rounded-2xl lg:col-span-2" />
       </div>
     </div>
   );

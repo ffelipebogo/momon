@@ -49,104 +49,88 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  --ease-glass: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.4);
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /*
- * Momon · Vidro Mineral
- * Papel quente e verde mineral, com três níveis de vidro:
- *   1. glass         superfícies de conteúdo (cards, listas, formulários)
- *   2. glass-float   camadas que flutuam sobre o conteúdo (navegação)
- *   3. glass-overlay diálogos, sheets e popovers (mais opacos, para leitura)
- * O vidro só existe porque há luz atrás: a camada .ambient fica fixa sob a página.
+ * Momon · Papel Premium
+ * Papel quente, superfícies sólidas, bordas finas e sombras curtas.
+ *   surface          cards, listas e formulários
+ *   surface-float    blocos que se destacam da página (entrar, começar)
+ *   surface-overlay  diálogos, sheets, popovers e toasts
+ *   surface-control  botão secundário e controles segmentados
+ *   btn-solid        ação principal, verde mineral
  */
 :root {
-  --background: oklch(0.965 0.012 85);
-  --foreground: oklch(0.26 0.015 55);
-  --card: oklch(0.99 0.006 85);
-  --card-foreground: oklch(0.26 0.015 55);
-  --popover: oklch(0.99 0.006 85);
-  --popover-foreground: oklch(0.26 0.015 55);
-  --primary: oklch(0.46 0.075 168);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --secondary: oklch(0.94 0.012 85);
-  --secondary-foreground: oklch(0.32 0.02 60);
-  --muted: oklch(0.935 0.012 85);
-  --muted-foreground: oklch(0.45 0.02 60);
+  --background: oklch(0.963 0.011 82);
+  --foreground: oklch(0.265 0.012 65);
+  --card: oklch(0.995 0.005 85);
+  --card-foreground: oklch(0.265 0.012 65);
+  --popover: oklch(0.995 0.005 85);
+  --popover-foreground: oklch(0.265 0.012 65);
+  --primary: oklch(0.47 0.075 172);
+  --primary-hover: oklch(0.405 0.065 172);
+  --primary-foreground: oklch(0.975 0.01 85);
+  --secondary: oklch(0.94 0.012 82);
+  --secondary-foreground: oklch(0.32 0.018 65);
+  --muted: oklch(0.94 0.012 82);
+  --muted-foreground: oklch(0.48 0.02 68);
   --accent: oklch(0.93 0.025 170);
   --accent-foreground: oklch(0.32 0.04 170);
   --destructive: oklch(0.5 0.14 25);
-  --border: oklch(0.35 0.02 60 / 11%);
-  --input: oklch(0.35 0.02 60 / 18%);
-  --ring: oklch(0.46 0.075 168);
+  --border: oklch(0.895 0.016 80);
+  --input: oklch(0.68 0.02 75);
+  --ring: oklch(0.47 0.075 172);
   --success: oklch(0.45 0.08 155);
   --success-foreground: oklch(0.97 0.01 155);
   --warning: oklch(0.48 0.11 70);
   --warning-foreground: oklch(0.98 0.02 85);
   --info: oklch(0.46 0.06 230);
   --info-foreground: oklch(0.97 0.01 230);
-  --chart-1: oklch(0.46 0.075 168);
+  --chart-1: oklch(0.47 0.075 172);
   --chart-2: oklch(0.68 0.09 75);
   --chart-3: oklch(0.35 0.02 55);
   --chart-4: oklch(0.5 0.06 230);
   --chart-5: oklch(0.55 0.1 40);
-  --radius: 0.875rem;
-  --sidebar: oklch(0.965 0.012 85);
-  --sidebar-foreground: oklch(0.26 0.015 55);
-  --sidebar-primary: oklch(0.46 0.075 168);
-  --sidebar-primary-foreground: oklch(0.98 0.01 85);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.963 0.011 82);
+  --sidebar-foreground: oklch(0.265 0.012 65);
+  --sidebar-primary: oklch(0.47 0.075 172);
+  --sidebar-primary-foreground: oklch(0.975 0.01 85);
   --sidebar-accent: oklch(0.93 0.025 170);
   --sidebar-accent-foreground: oklch(0.32 0.04 170);
-  --sidebar-border: oklch(0.35 0.02 60 / 11%);
-  --sidebar-ring: oklch(0.46 0.075 168);
+  --sidebar-border: oklch(0.895 0.016 80);
+  --sidebar-ring: oklch(0.47 0.075 172);
 
-  /* Luz ambiente atrás do vidro */
-  --ambient-1: oklch(0.8 0.085 168 / 55%);
-  --ambient-2: oklch(0.87 0.1 78 / 55%);
-  --ambient-3: oklch(0.83 0.055 235 / 45%);
-
-  /* Vidro */
-  --glass-1-top: oklch(1 0.004 85 / 66%);
-  --glass-1-bottom: oklch(1 0.004 85 / 42%);
-  --glass-2-top: oklch(1 0.004 85 / 72%);
-  --glass-2-bottom: oklch(0.99 0.006 85 / 48%);
-  --glass-3-top: oklch(0.995 0.005 85 / 88%);
-  --glass-3-bottom: oklch(0.985 0.007 85 / 78%);
-  --glass-control-top: oklch(1 0.004 85 / 70%);
-  --glass-control-bottom: oklch(1 0.004 85 / 40%);
-  --glass-sheen: oklch(1 0 0 / 55%);
-  --glass-edge: oklch(1 0 0 / 72%);
-  --glass-edge-shade: oklch(0.35 0.03 120 / 10%);
-  --glass-inset: inset 0 1px 0 oklch(1 0 0 / 90%), inset 0 -1px 0 oklch(1 0 0 / 25%);
-  --glass-drop: 0 1px 2px oklch(0.32 0.03 160 / 6%), 0 14px 36px -18px oklch(0.32 0.05 160 / 34%);
-  --glass-drop-float: 0 1px 2px oklch(0.3 0.03 160 / 8%), 0 26px 50px -22px oklch(0.3 0.05 160 / 45%);
-  --glass-blur-1: blur(16px) saturate(150%);
-  --glass-blur-2: blur(24px) saturate(175%);
-  --glass-blur-3: blur(32px) saturate(180%);
-  --glass-blur-control: blur(12px) saturate(160%);
+  /* Sombras: uma linha de contato curta e uma sombra longa e difusa. */
+  --shadow-surface: 0 1px 2px oklch(0.3 0.03 60 / 5%), 0 12px 32px -20px oklch(0.3 0.03 60 / 25%);
+  --shadow-raised: 0 1px 2px oklch(0.3 0.03 60 / 6%), 0 20px 40px -20px oklch(0.3 0.03 60 / 34%);
+  --shadow-overlay: 0 2px 6px oklch(0.3 0.03 60 / 8%), 0 30px 60px -24px oklch(0.3 0.03 60 / 42%);
+  --shadow-control: 0 1px 0 oklch(0.3 0.03 60 / 6%);
 }
 
 .dark {
-  --background: oklch(0.185 0.014 165);
+  --background: oklch(0.195 0.008 70);
   --foreground: oklch(0.95 0.01 85);
-  --card: oklch(0.235 0.014 165);
+  --card: oklch(0.235 0.009 70);
   --card-foreground: oklch(0.95 0.01 85);
-  --popover: oklch(0.235 0.014 165);
+  --popover: oklch(0.26 0.01 70);
   --popover-foreground: oklch(0.95 0.01 85);
   --primary: oklch(0.76 0.085 168);
+  --primary-hover: oklch(0.82 0.08 168);
   --primary-foreground: oklch(0.2 0.03 168);
-  --secondary: oklch(0.28 0.014 165);
+  --secondary: oklch(0.28 0.01 70);
   --secondary-foreground: oklch(0.95 0.01 85);
-  --muted: oklch(0.28 0.014 165);
-  --muted-foreground: oklch(0.78 0.018 90);
+  --muted: oklch(0.28 0.01 70);
+  --muted-foreground: oklch(0.78 0.015 85);
   --accent: oklch(0.32 0.03 168);
   --accent-foreground: oklch(0.93 0.02 170);
   --destructive: oklch(0.72 0.14 25);
-  --border: oklch(0.95 0.01 85 / 11%);
-  --input: oklch(0.95 0.01 85 / 18%);
+  --border: oklch(0.32 0.01 70);
+  --input: oklch(0.52 0.012 75);
   --ring: oklch(0.76 0.085 168);
   --success: oklch(0.74 0.09 155);
   --success-foreground: oklch(0.22 0.03 155);
@@ -159,124 +143,85 @@
   --chart-3: oklch(0.86 0.01 85);
   --chart-4: oklch(0.77 0.06 230);
   --chart-5: oklch(0.72 0.1 40);
-  --sidebar: oklch(0.2 0.014 165);
+  --sidebar: oklch(0.195 0.008 70);
   --sidebar-foreground: oklch(0.95 0.01 85);
   --sidebar-primary: oklch(0.76 0.085 168);
   --sidebar-primary-foreground: oklch(0.2 0.03 168);
   --sidebar-accent: oklch(0.32 0.03 168);
   --sidebar-accent-foreground: oklch(0.93 0.02 170);
-  --sidebar-border: oklch(0.95 0.01 85 / 11%);
+  --sidebar-border: oklch(0.32 0.01 70);
   --sidebar-ring: oklch(0.76 0.085 168);
 
-  --ambient-1: oklch(0.48 0.085 168 / 55%);
-  --ambient-2: oklch(0.52 0.09 65 / 32%);
-  --ambient-3: oklch(0.46 0.07 240 / 36%);
-
-  --glass-1-top: oklch(1 0 0 / 9%);
-  --glass-1-bottom: oklch(1 0 0 / 3.5%);
-  --glass-2-top: oklch(0.32 0.016 165 / 66%);
-  --glass-2-bottom: oklch(0.24 0.014 165 / 52%);
-  --glass-3-top: oklch(0.29 0.016 165 / 90%);
-  --glass-3-bottom: oklch(0.24 0.014 165 / 84%);
-  --glass-control-top: oklch(1 0 0 / 11%);
-  --glass-control-bottom: oklch(1 0 0 / 4%);
-  --glass-sheen: oklch(1 0 0 / 9%);
-  --glass-edge: oklch(1 0 0 / 15%);
-  --glass-edge-shade: oklch(0 0 0 / 20%);
-  --glass-inset: inset 0 1px 0 oklch(1 0 0 / 16%), inset 0 -1px 0 oklch(1 0 0 / 4%);
-  --glass-drop: 0 18px 40px -20px oklch(0 0 0 / 60%);
-  --glass-drop-float: 0 1px 0 oklch(1 0 0 / 4%), 0 28px 56px -22px oklch(0 0 0 / 72%);
+  --shadow-surface: 0 1px 0 oklch(1 0 0 / 3%) inset, 0 14px 32px -22px oklch(0 0 0 / 70%);
+  --shadow-raised: 0 1px 0 oklch(1 0 0 / 4%) inset, 0 22px 44px -22px oklch(0 0 0 / 80%);
+  --shadow-overlay: 0 1px 0 oklch(1 0 0 / 5%) inset, 0 30px 60px -24px oklch(0 0 0 / 85%);
+  --shadow-control: 0 1px 0 oklch(1 0 0 / 4%) inset;
 }
 
-/* ---------- Vidro ---------- */
+/* ---------- Superfícies ---------- */
 
-@utility glass {
-  background-image:
-    linear-gradient(180deg, var(--glass-sheen), transparent 38%),
-    linear-gradient(160deg, var(--glass-1-top), var(--glass-1-bottom));
-  -webkit-backdrop-filter: var(--glass-blur-1);
-  backdrop-filter: var(--glass-blur-1);
-  border: 1px solid var(--glass-edge);
-  border-bottom-color: var(--glass-edge-shade);
-  box-shadow: var(--glass-inset), var(--glass-drop);
+@utility surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-surface);
 }
 
-@utility glass-float {
-  background-image:
-    linear-gradient(180deg, var(--glass-sheen), transparent 42%),
-    linear-gradient(160deg, var(--glass-2-top), var(--glass-2-bottom));
-  -webkit-backdrop-filter: var(--glass-blur-2);
-  backdrop-filter: var(--glass-blur-2);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-inset), var(--glass-drop-float);
+@utility surface-float {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-raised);
 }
 
-@utility glass-overlay {
-  background-image:
-    linear-gradient(180deg, var(--glass-sheen), transparent 30%),
-    linear-gradient(160deg, var(--glass-3-top), var(--glass-3-bottom));
-  -webkit-backdrop-filter: var(--glass-blur-3);
-  backdrop-filter: var(--glass-blur-3);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-inset), var(--glass-drop-float);
+@utility surface-overlay {
+  background-color: var(--popover);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-overlay);
 }
 
-/* Botão de vidro: a luz sobe no hover, o vidro afunda no clique. */
-@utility glass-control {
-  background-image:
-    linear-gradient(180deg, var(--glass-sheen), transparent 50%),
-    linear-gradient(160deg, var(--glass-control-top), var(--glass-control-bottom));
-  -webkit-backdrop-filter: var(--glass-blur-control);
-  backdrop-filter: var(--glass-blur-control);
-  border: 1px solid var(--glass-edge);
-  border-bottom-color: var(--glass-edge-shade);
-  box-shadow: var(--glass-inset), 0 1px 2px oklch(0.3 0.03 160 / 8%), 0 6px 16px -10px oklch(0.3 0.05 160 / 30%);
+/* Botão secundário: papel claro, fundo aquece no hover e afunda no clique. */
+@utility surface-control {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-control);
   transition-property: background-color, box-shadow, transform, border-color, color;
-  transition-duration: 200ms;
-  transition-timing-function: var(--ease-glass);
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-soft);
   &:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--glass-sheen) 60%, transparent);
-    box-shadow: var(--glass-inset), 0 0 0 1px var(--glass-edge), 0 10px 24px -12px oklch(0.3 0.05 160 / 42%);
+    background-color: var(--muted);
+    border-color: color-mix(in srgb, var(--foreground) 18%, var(--border));
   }
   &:active:not(:disabled) {
-    box-shadow: inset 0 2px 6px oklch(0.25 0.03 160 / 16%), inset 0 1px 0 oklch(1 0 0 / 30%);
+    box-shadow: inset 0 1px 3px oklch(0.25 0.03 60 / 14%);
   }
 }
 
-/* Botão principal: verde mineral com luz no topo. */
+/* Botão principal: verde mineral sólido, com um fio de luz no topo. */
 @utility btn-solid {
   background-color: var(--primary);
-  background-image: linear-gradient(180deg, oklch(1 0 0 / 16%), oklch(1 0 0 / 0%) 55%);
   color: var(--primary-foreground);
   box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 28%),
-    inset 0 -1px 0 oklch(0 0 0 / 12%),
-    0 8px 18px -10px color-mix(in srgb, var(--primary) 80%, transparent);
-  transition-property: background-color, box-shadow, transform, filter;
-  transition-duration: 200ms;
-  transition-timing-function: var(--ease-glass);
+    inset 0 1px 0 oklch(1 0 0 / 18%),
+    0 6px 14px -6px color-mix(in srgb, var(--primary) 60%, transparent);
+  transition-property: background-color, box-shadow, transform;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-soft);
   &:hover:not(:disabled) {
-    filter: brightness(1.08) saturate(1.05);
-    box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 34%),
-      inset 0 -1px 0 oklch(0 0 0 / 12%),
-      0 12px 24px -12px color-mix(in srgb, var(--primary) 90%, transparent);
+    background-color: var(--primary-hover);
   }
   &:active:not(:disabled) {
-    filter: brightness(0.96);
-    box-shadow: inset 0 2px 5px oklch(0 0 0 / 22%), inset 0 1px 0 oklch(1 0 0 / 10%);
+    box-shadow: inset 0 2px 4px oklch(0 0 0 / 20%);
   }
 }
 
 /* ---------- Estrutura ---------- */
 
 @utility panel {
-  @apply glass rounded-2xl p-5 md:p-6;
+  @apply surface rounded-2xl p-5 md:p-6;
 }
 
 @utility section-title {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -291,39 +236,37 @@
   color: var(--muted-foreground);
 }
 
-/* Lista de registros: um painel de vidro com linhas finas entre os itens. */
+/* Lista de registros: uma superfície com linhas finas entre os itens. */
 @utility record-list {
-  @apply glass rounded-2xl px-5;
+  @apply surface rounded-2xl px-5;
   & > li + li {
     border-top: 1px solid var(--border);
   }
 }
 
-/* Campo de formulário: superfície clara dentro do vidro, sem blur próprio. */
+/* Campo de formulário: papel claro, borda com contraste 3:1, anel verde no foco. */
 @utility field {
   height: 2.75rem;
   width: 100%;
   min-width: 0;
   border-radius: var(--radius-lg);
   border: 1px solid var(--input);
-  background-color: color-mix(in srgb, var(--card) 72%, transparent);
-  box-shadow: inset 0 1px 2px oklch(0.3 0.02 60 / 6%);
+  background-color: var(--card);
   color: var(--foreground);
   padding: 0 0.875rem;
   font-size: 1rem;
   line-height: 1.25rem;
   outline: none;
-  transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+  transition: border-color 150ms, box-shadow 150ms;
   &::placeholder {
     color: var(--muted-foreground);
   }
   &:hover:not(:disabled) {
-    border-color: color-mix(in srgb, var(--foreground) 28%, transparent);
+    border-color: color-mix(in srgb, var(--foreground) 55%, var(--input));
   }
   &:focus-visible {
     border-color: var(--ring);
-    background-color: var(--card);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 28%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 24%, transparent);
   }
   &[aria-invalid="true"] {
     border-color: var(--destructive);
@@ -344,13 +287,13 @@
 
 /* Entrada suave do conteúdo de cada página. */
 @utility enter {
-  animation: enter 520ms var(--ease-glass) both;
+  animation: enter 480ms var(--ease-soft) both;
 }
 
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
 
@@ -410,78 +353,15 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239fd6c3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* Luz fixa atrás da página: é ela que o vidro desfoca. Gradientes, sem filter. */
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(42rem 42rem at 8% -6%, var(--ambient-1), transparent 70%),
-    radial-gradient(38rem 38rem at 104% 28%, var(--ambient-2), transparent 70%),
-    radial-gradient(44rem 40rem at 42% 112%, var(--ambient-3), transparent 70%);
-}
-
-/* ---------- Fallbacks ---------- */
-
-/* Sem backdrop-filter: o vidro vira superfície quase opaca, para o texto continuar legível. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root,
-  .dark {
-    --glass-1-top: color-mix(in srgb, var(--card) 94%, transparent);
-    --glass-1-bottom: color-mix(in srgb, var(--card) 90%, transparent);
-    --glass-2-top: color-mix(in srgb, var(--card) 97%, transparent);
-    --glass-2-bottom: color-mix(in srgb, var(--card) 95%, transparent);
-    --glass-3-top: var(--popover);
-    --glass-3-bottom: var(--popover);
-    --glass-control-top: color-mix(in srgb, var(--card) 92%, transparent);
-    --glass-control-bottom: color-mix(in srgb, var(--card) 86%, transparent);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  :root,
-  .dark {
-    --glass-1-top: var(--card);
-    --glass-1-bottom: var(--card);
-    --glass-2-top: var(--card);
-    --glass-2-bottom: var(--card);
-    --glass-3-top: var(--popover);
-    --glass-3-bottom: var(--popover);
-    --glass-control-top: var(--card);
-    --glass-control-bottom: var(--card);
-    --glass-sheen: transparent;
-    --glass-blur-1: none;
-    --glass-blur-2: none;
-    --glass-blur-3: none;
-    --glass-blur-control: none;
-  }
-  .ambient {
-    display: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .ambient {
-    display: none;
-  }
-}
+/* ---------- Preferências ---------- */
 
 @media print {
   :root,
   .dark {
-    --glass-1-top: white;
-    --glass-1-bottom: white;
-    --glass-sheen: transparent;
-    --glass-blur-1: none;
-    --glass-blur-2: none;
-    --glass-blur-3: none;
-    --glass-blur-control: none;
-    --glass-drop: none;
-    --glass-inset: 0 0 0 transparent;
-  }
-  .ambient {
-    display: none;
+    --shadow-surface: none;
+    --shadow-raised: none;
+    --shadow-overlay: none;
+    --shadow-control: none;
   }
 }
 

@@ -38,7 +38,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast glass-overlay! rounded-xl!",
+          toast: "cn-toast surface-overlay! rounded-xl!",
         },
       }}
       {...props}

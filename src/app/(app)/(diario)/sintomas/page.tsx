@@ -136,7 +136,7 @@ async function SintomasContent({
                     <span>{item.name}</span>
                     <span className="font-medium tabular-nums">{item.count}</span>
                   </div>
-                  <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-foreground/[0.07]">
+                  <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-muted">
                     <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.round((item.count / trendMax) * 100)}%` }} />
                   </div>
                 </li>

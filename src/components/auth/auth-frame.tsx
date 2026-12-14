@@ -25,7 +25,7 @@ export function AuthFrame({
         >
           <Wordmark className="text-2xl" />
         </Link>
-        <div className="glass-float enter rounded-3xl p-6 sm:p-8">
+        <div className="surface-float enter rounded-3xl p-6 sm:p-8">
           <h1 className="font-heading text-4xl leading-tight tracking-tight">{title}</h1>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground">{description}</p>
           <div className="mt-7">{children}</div>

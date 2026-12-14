@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 export function PublicHeader() {
   return (
-    <header className="sticky top-0 z-30 px-3 pt-3">
-      <div className="glass-float mx-auto flex w-full max-w-5xl items-center justify-between rounded-2xl py-2 pr-2 pl-5">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/95">
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5">
         <Link
           href="/"
           className="rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/55"

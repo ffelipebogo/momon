@@ -9,7 +9,7 @@ export function RelatedLinks({ links }: { links: { href: string; label: string }
         <Link
           key={link.href}
           href={link.href}
-          className="glass-control inline-flex h-10 items-center gap-1.5 rounded-full pr-3 pl-4 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/55"
+          className="surface-control inline-flex h-10 items-center gap-1.5 rounded-full pr-3 pl-4 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/55"
         >
           {link.label}
           <ArrowUpRight aria-hidden="true" className="size-4 text-muted-foreground" />
